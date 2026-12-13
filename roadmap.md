@@ -7,4 +7,5 @@
 - [x] Connect Google Sheets, create private spreadsheet and verify real delivery and sequential duplicate prevention with owner's approved email.
 - [x] Replace Google Sheets registration with native Netlify Forms and static form detection; preserve old spreadsheet data.
 - [x] Verify encoded submissions, failure handling, desktop/mobile modal and production output; 14 tests pass.
-- [ ] Verify real Netlify delivery and owner notifications — waits on owner's Netlify URL, updated deployment and form detection/notification settings.
+- [x] Check owner's live Netlify site at https://ayann-website.netlify.app/ — static definition GET succeeds; real registration POST returns Netlify 404 and the modal correctly shows failure.
+- [ ] Verify real Netlify delivery and owner notifications — waits on owner checking/enabling Netlify form detection, redeploying and confirming ayann-waitlist appears in Active forms; notification settings remain unverified.
