@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { countdownParts, launchConfig } from "@/lib/launch";
+import { countdownParts, launchDateLabel } from "@/lib/launch";
 import { WaitlistModal } from "@/components/waitlist-modal";
 
 export const Route = createFileRoute("/")({
@@ -253,7 +253,7 @@ function Index() {
               <div className="mb-3 flex items-center gap-3 font-pixel text-[10px] tracking-[0.25em]">
                 <span className="bg-foreground px-2 py-1 text-background">T-MINUS</span>
                 <span className="h-px flex-1 bg-foreground/30" />
-                <span className="font-serif text-sm italic tracking-normal text-muted-foreground">{launchConfig.confirmed ? "13 · I · MMXXVII · IST" : "LAUNCH DATE TO BE CONFIRMED"}</span>
+                <span className="font-serif text-sm italic tracking-normal text-muted-foreground">{launchDateLabel}</span>
               </div>
               {complete ? <p role="status" className="font-serif text-5xl italic text-burgundy">The time has come.</p> : <div className="flex items-start gap-1 sm:gap-3" aria-live="off">
                 <Digits value={d} label="DAYS" />

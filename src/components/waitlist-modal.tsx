@@ -1,9 +1,15 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { waitlistSchema, type WaitlistSubmission } from "@/lib/waitlist";
+import { registerWaitlist } from "@/lib/waitlist.functions";
+import { waitlistConfig } from "@/lib/waitlist-config";
 
 // No storage provider is selected yet. Success requires an actual successful write.
-export function WaitlistModal({ children, submit }: { children: ReactNode; submit?: (data: WaitlistSubmission) => Promise<void> }) {
+export function WaitlistModal({ children }: { children: ReactNode }) {
+  const registerOnServer = useServerFn(registerWaitlist);
+  const registration = useMutation({ mutationFn: (data: WaitlistSubmission) => registerOnServer({ data }) });
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -21,7 +27,7 @@ export function WaitlistModal({ children, submit }: { children: ReactNode; submi
       if (parsed.error.issues.some((issue) => issue.path[0] === "email")) emailInput.current?.focus();
       return;
     }
-    if (!submit) {
+    if (!waitlistConfig.spreadsheetId) {
       setError("Registration is not open yet. Please check back soon. Your email has not been saved.");
       return;
     }
@@ -29,7 +35,12 @@ export function WaitlistModal({ children, submit }: { children: ReactNode; submi
     setStatus("loading");
     setError("");
     try {
-      await submit(parsed.data);
+      const result = await registration.mutateAsync(parsed.data);
+      if (!result.ok) {
+        setError(result.error);
+        setStatus("idle");
+        return;
+      }
       setStatus("success");
       setEmail("");
     } catch {
@@ -64,7 +75,7 @@ export function WaitlistModal({ children, submit }: { children: ReactNode; submi
               </label>
               <p id="waitlist-privacy" className="font-serif text-sm text-muted-foreground">Your email is used only for AYANN launch updates and is never shown publicly. You can unsubscribe from launch emails.</p>
               {error && <p id="waitlist-error" role="alert" className="font-serif text-base text-burgundy">{error}</p>}
-              {!submit && <p className="font-serif text-sm text-muted-foreground">Registration opens soon. No email addresses are being collected yet.</p>}
+              {!waitlistConfig.spreadsheetId && <p className="font-serif text-sm text-muted-foreground">Registration opens soon. No email addresses are being collected yet.</p>}
               <button type="submit" disabled={status === "loading"} className="pixel-button w-full bg-foreground px-6 py-4 font-pixel text-sm font-bold tracking-widest text-background shadow-[4px_4px_0_var(--burgundy)] disabled:cursor-wait disabled:opacity-60">{status === "loading" ? "COUNTING YOU IN…" : "COUNT ME IN."}</button>
               <div role="status" className="sr-only">{status === "loading" ? "Saving your registration" : ""}</div>
             </form>
