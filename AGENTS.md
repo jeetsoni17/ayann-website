@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## AYANN implementation rules
+- Keep launch timestamps in `src/lib/launch.ts` as explicit ISO instants; never derive them from runtime or deployment time, so refreshes cannot restart the timer.
+- Preserve the existing pixel artwork and composition; animate watch hands with CSS and memoize the watch to avoid per-frame React renders.
+- Validate waitlist input with the shared Zod schema on both sides; server-only Google Sheets writes use the linked gateway credentials, so private emails and keys never enter public responses.
+- Keep spreadsheet identity in `src/lib/waitlist-config.ts`; use RAW writes and bounded normalized email checks. Sheets cannot enforce atomic uniqueness, so do not claim concurrent duplicate prevention.
+- Keep existing build and hosting configuration unchanged; verify external Netlify credentials separately from Lovable's managed runtime.
