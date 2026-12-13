@@ -32,6 +32,7 @@ use the editor.
 ## AYANN implementation rules
 - Keep launch timestamps in `src/lib/launch.ts` as explicit ISO instants; never derive them from runtime or deployment time, so refreshes cannot restart the timer.
 - Preserve the existing pixel artwork and composition; animate watch hands with CSS and memoize the watch to avoid per-frame React renders.
-- Validate waitlist input with the shared Zod schema on both sides; server-only Google Sheets writes use the linked gateway credentials, so private emails and keys never enter public responses.
-- Keep spreadsheet identity in `src/lib/waitlist-config.ts`; use RAW writes and bounded normalized email checks. Sheets cannot enforce atomic uniqueness, so do not claim concurrent duplicate prevention.
-- Keep existing build and hosting configuration unchanged; verify external Netlify credentials separately from Lovable's managed runtime.
+- Use Netlify Forms only for new registrations; validate with the shared Zod schema before encoded AJAX submission. Native Netlify processing owns server-side handling, not app server functions.
+- Keep static `public/netlify-forms.html` fields in sync with `src/lib/netlify-waitlist.ts`; copy the definition into both dist roots after build so Netlify detects it and handles the static POST before SSR.
+- Verify Netlify's static response before POST to avoid fake preview success; never claim native Forms provides unique-email enforcement or custom server-side Zod validation.
+- Preserve `bun run build`, the `dist` publish directory and GitHub synchronization; no app-owned Google credentials are needed for Netlify Forms.

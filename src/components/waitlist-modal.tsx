@@ -1,15 +1,12 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { waitlistSchema, type WaitlistSubmission } from "@/lib/waitlist";
-import { registerWaitlist } from "@/lib/waitlist.functions";
-import { waitlistConfig } from "@/lib/waitlist-config";
+import { submitNetlifyWaitlist, netlifyForm } from "@/lib/netlify-waitlist";
 
-// No storage provider is selected yet. Success requires an actual successful write.
+// Netlify handles storage; never claim success for a failed submission.
 export function WaitlistModal({ children }: { children: ReactNode }) {
-  const registerOnServer = useServerFn(registerWaitlist);
-  const registration = useMutation({ mutationFn: (data: WaitlistSubmission) => registerOnServer({ data }) });
+  const registration = useMutation({ mutationFn: (data: WaitlistSubmission) => submitNetlifyWaitlist(data) });
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -27,25 +24,22 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
       if (parsed.error.issues.some((issue) => issue.path[0] === "email")) emailInput.current?.focus();
       return;
     }
-    if (!waitlistConfig.spreadsheetId) {
-      setError("Registration is not open yet. Please check back soon. Your email has not been saved.");
+    const form = event.currentTarget as HTMLFormElement;
+    const trap = new FormData(form).get("bot-field");
+    if (typeof trap === "string" && trap.trim()) {
+      setError("We couldn't submit this registration. Please try again.");
       return;
     }
     inFlight.current = true;
     setStatus("loading");
     setError("");
     try {
-      const result = await registration.mutateAsync(parsed.data);
-      if (!result.ok) {
-        setError(result.error);
-        setStatus("idle");
-        return;
-      }
+      await registration.mutateAsync(parsed.data);
       setStatus("success");
       setEmail("");
-    } catch {
+    } catch (failure) {
       setStatus("idle");
-      setError("We couldn't save your email. Please try again.");
+      setError(failure instanceof Error ? failure.message : "We couldn't save your email. Please try again.");
     } finally {
       inFlight.current = false;
     }
@@ -64,7 +58,9 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
           {status === "success" ? (
             <div className="pixel-celebration mt-8 flex justify-center gap-5 text-burgundy" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ animationDelay: `${i * 80}ms` }} className="font-pixel text-2xl">✦</span>)}</div>
           ) : (
-            <form onSubmit={register} noValidate className="mt-7 space-y-5">
+            <form name={netlifyForm.name} method="POST" action={netlifyForm.endpoint} data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={register} noValidate className="mt-7 space-y-5">
+              <input type="hidden" name="form-name" value={netlifyForm.name} />
+              <p className="sr-only" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
               <div>
                 <label htmlFor="waitlist-email" className="mb-2 block font-pixel text-xs">EMAIL ADDRESS</label>
                 <input ref={emailInput} id="waitlist-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="Your email address" value={email} onChange={(event) => { setEmail(event.target.value); setError(""); }} disabled={status === "loading"} aria-describedby={error ? "waitlist-error waitlist-privacy" : "waitlist-privacy"} aria-invalid={!!error} className="w-full border-2 border-foreground bg-background px-4 py-3 font-serif text-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy" />
@@ -75,7 +71,6 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
               </label>
               <p id="waitlist-privacy" className="font-serif text-sm text-muted-foreground">Your email is used only for AYANN launch updates and is never shown publicly. You can unsubscribe from launch emails.</p>
               {error && <p id="waitlist-error" role="alert" className="font-serif text-base text-burgundy">{error}</p>}
-              {!waitlistConfig.spreadsheetId && <p className="font-serif text-sm text-muted-foreground">Registration opens soon. No email addresses are being collected yet.</p>}
               <button type="submit" disabled={status === "loading"} className="pixel-button w-full bg-foreground px-6 py-4 font-pixel text-sm font-bold tracking-widest text-background shadow-[4px_4px_0_var(--burgundy)] disabled:cursor-wait disabled:opacity-60">{status === "loading" ? "COUNTING YOU IN…" : "COUNT ME IN."}</button>
               <div role="status" className="sr-only">{status === "loading" ? "Saving your registration" : ""}</div>
             </form>
