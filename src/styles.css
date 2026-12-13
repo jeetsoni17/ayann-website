@@ -177,13 +177,48 @@
 @keyframes spark { 0%,60%,100% { opacity: 0; } 70%,90% { opacity: 1; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes bob { 50% { transform: translateY(-3px); } }
-.gear { animation: tick-spin 8s steps(16) infinite; transform-box: fill-box; transform-origin: center; }
-.gear-rev { animation: tick-spin-rev 6s steps(12) infinite; transform-box: fill-box; transform-origin: center; }
+.gear { animation: tick-spin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
+.gear-rev { animation: tick-spin-rev 12s linear infinite; transform-box: fill-box; transform-origin: center; }
 .blink { animation: blink 1s steps(1) infinite; }
-.hammer { animation: hammer .6s steps(2) infinite; transform-box: fill-box; transform-origin: 0% 100%; }
-.spark { animation: spark .6s steps(1) infinite; }
-.bob { animation: bob 1.2s steps(2) infinite; }
+.hammer { animation: hammer 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 0% 100%; }
+.spark { animation: spark 1.2s ease-in-out infinite; }
+.bob { animation: bob 2.4s ease-in-out infinite; }
 .marquee { animation: marquee 18s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .gear,.gear-rev,.blink,.hammer,.spark,.bob,.marquee { animation: none; }
+}
+
+/* AYANN motion: transform-only, no animation library or per-frame React renders. */
+html { scroll-behavior: smooth; }
+@keyframes hand-seconds { from { transform: rotate(var(--seconds-start, 0deg)); } to { transform: rotate(calc(var(--seconds-start, 0deg) + 360deg)); } }
+@keyframes hand-minutes { from { transform: rotate(var(--minutes-start, 0deg)); } to { transform: rotate(calc(var(--minutes-start, 0deg) + 360deg)); } }
+@keyframes hand-hours { from { transform: rotate(var(--hours-start, 0deg)); } to { transform: rotate(calc(var(--hours-start, 0deg) + 360deg)); } }
+.watch-seconds { animation: hand-seconds 60s linear infinite; }
+.watch-minutes { animation: hand-minutes 3600s linear infinite; }
+.watch-hours { animation: hand-hours 43200s linear infinite; }
+@keyframes digit-enter { from { transform: translateY(4px); } to { transform: translateY(0); } }
+.digit-enter { animation: digit-enter 180ms ease-out; min-width: 2ch; }
+.entrance-ready { opacity: 0; transform: translateY(12px); transition: opacity 600ms ease, transform 600ms ease; }
+.entrance-ready.is-visible { opacity: 1; transform: none; }
+.pixel-button, .pixel-close { cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, color 160ms ease; }
+.pixel-button:active { transform: translate(4px, 4px); box-shadow: none; }
+.pixel-close:hover { color: var(--burgundy); transform: rotate(90deg); }
+@keyframes modal-in { from { opacity: 0; scale: .97; } to { opacity: 1; scale: 1; } }
+@keyframes modal-out { to { opacity: 0; scale: .97; } }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes overlay-out { to { opacity: 0; } }
+.waitlist-panel { max-height: calc(100dvh - 3rem); overflow-y: auto; }
+.waitlist-panel[data-state="open"] { animation: modal-in 240ms ease-out; }
+.waitlist-panel[data-state="closed"] { animation: modal-out 180ms ease-in; }
+.waitlist-overlay[data-state="open"] { animation: overlay-in 240ms ease-out; }
+.waitlist-overlay[data-state="closed"] { animation: overlay-out 180ms ease-in; }
+@keyframes celebrate { 0% { transform: translateY(8px) scale(.5); opacity: 0; } 60% { transform: translateY(-8px) scale(1.1); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.pixel-celebration span { animation: celebrate 600ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .entrance-ready { opacity: 1; transform: none; }
+  .watch-seconds { animation: none !important; transform: rotate(var(--seconds-start, 0deg)); }
+  .watch-minutes { animation: none !important; transform: rotate(var(--minutes-start, 0deg)); }
+  .watch-hours { animation: none !important; transform: rotate(var(--hours-start, 0deg)); }
 }
