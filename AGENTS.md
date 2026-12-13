@@ -33,6 +33,6 @@ use the editor.
 - Keep launch timestamps in `src/lib/launch.ts` as explicit ISO instants; never derive them from runtime or deployment time, so refreshes cannot restart the timer.
 - Preserve the existing pixel artwork and composition; animate watch hands with CSS and memoize the watch to avoid per-frame React renders.
 - Use Netlify Forms only for new registrations; validate with the shared Zod schema before encoded AJAX submission. Native Netlify processing owns server-side handling, not app server functions.
-- Keep static `public/netlify-forms.html` fields in sync with `src/lib/netlify-waitlist.ts`; copy the definition into both dist roots after build so Netlify detects it and handles the static POST before SSR.
+- Keep static `public/netlify-forms.html` fields in sync with `src/lib/netlify-waitlist.ts`. On Netlify, Nitro auto-selects its netlify preset and writes static files to `dist` itself; keep exactly one form definition there (no `dist/client` duplicate) and fail the build if it is missing.
 - Verify Netlify's static response before POST to avoid fake preview success; never claim native Forms provides unique-email enforcement or custom server-side Zod validation.
 - Preserve `bun run build`, the `dist` publish directory and GitHub synchronization; no app-owned Google credentials are needed for Netlify Forms.

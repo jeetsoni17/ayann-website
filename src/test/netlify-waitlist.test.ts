@@ -15,7 +15,7 @@ describe("Netlify Forms waitlist", () => {
     expect(definition).toContain(netlifyForm.marker);
     for (const field of new URLSearchParams(encodeNetlifyWaitlist(input)).keys()) expect(definition).toContain(`name="${field}"`);
     expect(definition).toContain('data-netlify="true"');
-    expect(definition).toContain('data-netlify-honeypot="bot-field"');
+    expect(definition).toContain('netlify-honeypot="bot-field"');
   });
   it("properly encodes email and explicit consent", () => {
     const encoded = encodeNetlifyWaitlist(input);

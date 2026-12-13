@@ -58,7 +58,7 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
           {status === "success" ? (
             <div className="pixel-celebration mt-8 flex justify-center gap-5 text-burgundy" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ animationDelay: `${i * 80}ms` }} className="font-pixel text-2xl">✦</span>)}</div>
           ) : (
-            <form name={netlifyForm.name} method="POST" action={netlifyForm.endpoint} data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={register} noValidate className="mt-7 space-y-5">
+            <form name={netlifyForm.name} method="POST" action={netlifyForm.endpoint} data-netlify="true" netlify-honeypot="bot-field" onSubmit={register} noValidate className="mt-7 space-y-5">
               <input type="hidden" name="form-name" value={netlifyForm.name} />
               <p className="sr-only" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
               <div>
