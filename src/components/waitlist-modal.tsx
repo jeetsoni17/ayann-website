@@ -2,11 +2,11 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useMutation } from "@tanstack/react-query";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { waitlistSchema, type WaitlistSubmission } from "@/lib/waitlist";
-import { submitNetlifyWaitlist, netlifyForm } from "@/lib/netlify-waitlist";
+import { submitWaitlist } from "@/lib/waitlist-client";
 
-// Netlify handles storage; never claim success for a failed submission.
+// The Netlify function stores the email; never claim success before it confirms.
 export function WaitlistModal({ children }: { children: ReactNode }) {
-  const registration = useMutation({ mutationFn: (data: WaitlistSubmission) => submitNetlifyWaitlist(data) });
+  const registration = useMutation({ mutationFn: (data: WaitlistSubmission) => submitWaitlist(data) });
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -25,7 +25,7 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
       return;
     }
     const form = event.currentTarget as HTMLFormElement;
-    const trap = new FormData(form).get("bot-field");
+    const trap = new FormData(form).get("website");
     if (typeof trap === "string" && trap.trim()) {
       setError("We couldn't submit this registration. Please try again.");
       return;
@@ -58,9 +58,8 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
           {status === "success" ? (
             <div className="pixel-celebration mt-8 flex justify-center gap-5 text-burgundy" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ animationDelay: `${i * 80}ms` }} className="font-pixel text-2xl">✦</span>)}</div>
           ) : (
-            <form name={netlifyForm.name} method="POST" action={netlifyForm.endpoint} data-netlify="true" netlify-honeypot="bot-field" onSubmit={register} noValidate className="mt-7 space-y-5">
-              <input type="hidden" name="form-name" value={netlifyForm.name} />
-              <p className="sr-only" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+            <form onSubmit={register} noValidate className="mt-7 space-y-5">
+              <p className="sr-only" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></p>
               <div>
                 <label htmlFor="waitlist-email" className="mb-2 block font-pixel text-xs">EMAIL ADDRESS</label>
                 <input ref={emailInput} id="waitlist-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="Your email address" value={email} onChange={(event) => { setEmail(event.target.value); setError(""); }} disabled={status === "loading"} aria-describedby={error ? "waitlist-error waitlist-privacy" : "waitlist-privacy"} aria-invalid={!!error} className="w-full border-2 border-foreground bg-background px-4 py-3 font-serif text-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy" />
