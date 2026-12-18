@@ -9,7 +9,10 @@ export async function syncRequest(
   read: (after: string) => Promise<Page>,
 ) {
   const reply = (status: number, body: object = {}) =>
-    Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
+    Response.json(body, {
+      status,
+      headers: { "Cache-Control": "private, no-store", "X-AYANN-Sync-Version": "1" },
+    });
   if (request.method !== "POST") return reply(405);
   const token = request.headers.get("authorization")?.match(/^Bearer ([a-f0-9-]{72})$/i)?.[1];
   if (
