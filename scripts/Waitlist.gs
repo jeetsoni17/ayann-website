@@ -11,9 +11,12 @@ function installWaitlist() {
   }
   const fingerprint = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, key)
     .map(b => (b & 255).toString(16).padStart(2, "0")).join("");
-  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "syncWaitlist")) {
-    ScriptApp.newTrigger("syncWaitlist").timeBased().everyMinutes(5).create();
-  }
+  // A saved schedule survives code changes. Replace it only after creation succeeds.
+  const previous = ScriptApp.getProjectTriggers().filter(t =>
+    t.getHandlerFunction() === "syncWaitlist" && t.getEventType() === ScriptApp.EventType.CLOCK
+  );
+  ScriptApp.newTrigger("syncWaitlist").timeBased().everyMinutes(1).create();
+  previous.forEach(trigger => ScriptApp.deleteTrigger(trigger));
   console.log("AYANN pairing code: " + fingerprint);
   SpreadsheetApp.getUi().alert("AYANN pairing code (safe to share with Codex):\n" + fingerprint);
 }
