@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countdownParts, launchConfig, launchTimestamp } from "@/lib/launch";
+import { countdownParts, handAngles, launchConfig, launchDateLabel, launchTimestamp } from "@/lib/launch";
 import { waitlistSchema } from "@/lib/waitlist";
 
 describe("AYANN fixed launch countdown", () => {
@@ -13,6 +13,33 @@ describe("AYANN fixed launch countdown", () => {
   it("never goes negative and completes at launch", () => {
     expect(countdownParts(launchTimestamp)).toEqual({ d: 0, h: 0, m: 0, s: 0, complete: true });
     expect(countdownParts(launchTimestamp + 86400000)).toEqual(countdownParts(launchTimestamp));
+  });
+  it("shows the launch date in India Standard Time", () => {
+    expect(launchDateLabel).toBe("13 January 2027 · 17:42 IST");
+  });
+});
+describe("Anticlockwise watch hands", () => {
+  it("point at the time left until launch", () => {
+    expect(handAngles(15_000)).toMatchObject({ second: 90 });
+    expect(handAngles(15 * 60_000)).toMatchObject({ second: 0, minute: 90 });
+    expect(handAngles(3 * 3_600_000)).toEqual({ second: 0, minute: 0, hour: 90 });
+  });
+  it("travel from twelve towards eleven as time passes", () => {
+    for (const unit of [1000, 60_000, 3_600_000]) {
+      const before = handAngles(20 * unit), after = handAngles(19 * unit);
+      expect(after.second).toBeLessThanOrEqual(before.second);
+      expect(after.minute).toBeLessThanOrEqual(before.minute);
+      expect(after.hour).toBeLessThan(before.hour);
+    }
+    expect(handAngles(60_500).second).toBeCloseTo(3);
+    expect(handAngles(59_500).second).toBeCloseTo(357);
+  });
+  it("keep 60 s, 60 min and 12 h per revolution and rest at twelve after launch", () => {
+    expect(handAngles(60_000).second).toBe(0);
+    expect(handAngles(3_600_000).minute).toBe(0);
+    expect(handAngles(12 * 3_600_000).hour).toBe(0);
+    expect(handAngles(6 * 3_600_000).hour).toBe(180);
+    expect(handAngles(-5000)).toEqual({ second: 0, minute: 0, hour: 0 });
   });
 });
 describe("Waitlist consent and email", () => {

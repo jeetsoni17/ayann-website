@@ -31,8 +31,7 @@ use the editor.
 
 ## AYANN implementation rules
 - Keep launch timestamps in `src/lib/launch.ts` as explicit ISO instants; never derive them from runtime or deployment time, so refreshes cannot restart the timer.
-- Preserve the existing pixel artwork and composition; animate watch hands with CSS and memoize the watch to avoid per-frame React renders.
-- Use Netlify Forms only for new registrations; validate with the shared Zod schema before encoded AJAX submission. Native Netlify processing owns server-side handling, not app server functions.
-- Keep static `public/netlify-forms.html` fields in sync with `src/lib/netlify-waitlist.ts`. On Netlify, Nitro auto-selects its netlify preset and writes static files to `dist` itself; keep exactly one form definition there (no `dist/client` duplicate) and fail the build if it is missing.
-- Verify Netlify's static response before POST to avoid fake preview success; never claim native Forms provides unique-email enforcement or custom server-side Zod validation.
-- Preserve `bun run build`, the `dist` publish directory and GitHub synchronization; no app-owned Google credentials are needed for Netlify Forms.
+- Watch hands come from `handAngles(remaining time)` and are redrawn on canvas with requestAnimationFrame in `src/components/watch/`; never use a free-running CSS rotation or React state per frame, so the hands stay anticlockwise and cannot jump.
+- Illustrations are drawn procedurally on a fixed pixel grid with palette ramps and ordered dithering (`src/components/watch/pixel.ts`); page type and UI stay non-pixel. Why: one consistent pixel density and no image assets to keep in sync.
+- The waitlist posts JSON to the Netlify Function at `/api/waitlist` (`netlify/functions/waitlist.ts`, `@netlify/database`, migration in `netlify/database/migrations`); it is not a TanStack server function and does not run in the Lovable preview. Validate with the shared Zod schema on both sides and show success only on the function's own `{ ok: true }` reply.
+- Preserve `bun run build`, the `dist` publish directory, the `main` branch and GitHub synchronization.
