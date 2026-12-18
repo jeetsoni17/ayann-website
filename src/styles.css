@@ -8,6 +8,11 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource/silkscreen/latin-400.css";
+@import "@fontsource/silkscreen/latin-700.css";
+@import "@fontsource/vt323/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -63,14 +68,10 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-burgundy: var(--burgundy);
-  --color-burgundy-deep: var(--burgundy-deep);
-  --color-wine: var(--wine);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --color-parchment: var(--parchment);
-  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
-  --font-brand: "Cinzel", "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --color-ivory-deep: var(--ivory-deep);
+  --font-pixel: "Silkscreen", monospace;
+  --font-digit: "VT323", monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -83,45 +84,40 @@
 
 :root {
   --radius: 0rem;
-  /* AYANN heritage palette */
-  --background: oklch(0.956 0.014 84.6);
-  --foreground: oklch(0.234 0.008 59.2);
-  --parchment: oklch(0.924 0.023 84.6);
-  --burgundy: oklch(0.315 0.099 14.0);
-  --burgundy-deep: oklch(0.272 0.083 13.0);
-  --wine: oklch(0.380 0.121 14.9);
-  --gold: oklch(0.693 0.081 82.7);
-  --gold-soft: oklch(0.809 0.065 84.9);
-  --card: oklch(0.956 0.014 84.6);
-  --card-foreground: oklch(0.234 0.008 59.2);
-  --popover: oklch(0.956 0.014 84.6);
-  --popover-foreground: oklch(0.234 0.008 59.2);
-  --primary: oklch(0.315 0.099 14.0);
-  --primary-foreground: oklch(0.956 0.014 84.6);
-  --secondary: oklch(0.924 0.023 84.6);
-  --secondary-foreground: oklch(0.234 0.008 59.2);
-  --muted: oklch(0.924 0.023 84.6);
-  --muted-foreground: oklch(0.534 0.021 70.0);
-  --accent: oklch(0.924 0.023 84.6);
-  --accent-foreground: oklch(0.234 0.008 59.2);
-  --destructive: oklch(0.380 0.121 14.9);
-  --destructive-foreground: oklch(0.956 0.014 84.6);
-  --border: oklch(0.809 0.065 84.9);
-  --input: oklch(0.809 0.065 84.9);
-  --ring: oklch(0.693 0.081 82.7);
-  --chart-1: oklch(0.315 0.099 14.0);
-  --chart-2: oklch(0.693 0.081 82.7);
-  --chart-3: oklch(0.380 0.121 14.9);
-  --chart-4: oklch(0.809 0.065 84.9);
-  --chart-5: oklch(0.534 0.021 70.0);
-  --sidebar: oklch(0.924 0.023 84.6);
-  --sidebar-foreground: oklch(0.234 0.008 59.2);
-  --sidebar-primary: oklch(0.315 0.099 14.0);
-  --sidebar-primary-foreground: oklch(0.956 0.014 84.6);
-  --sidebar-accent: oklch(0.924 0.023 84.6);
-  --sidebar-accent-foreground: oklch(0.234 0.008 59.2);
-  --sidebar-border: oklch(0.809 0.065 84.9);
-  --sidebar-ring: oklch(0.693 0.081 82.7);
+  --background: oklch(0.965 0.018 85);
+  --foreground: oklch(0.16 0.01 60);
+  --burgundy: oklch(0.38 0.13 18);
+  --ivory-deep: oklch(0.925 0.025 82);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.45 0.024 60);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
 .dark {
@@ -171,29 +167,48 @@
   }
 }
 
-/* Archival paper: faint grain, soft warm light and a barely-there vignette. */
-@utility paper {
-  background-color: var(--background);
+@utility pixel-grid {
   background-image:
-    radial-gradient(ellipse 85% 80% at 50% 46%, transparent 52%, color-mix(in oklab, var(--gold) 15%, transparent) 100%),
-    radial-gradient(ellipse 55% 60% at 68% 42%, color-mix(in oklab, white 45%, transparent), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 100% 100%, 260px 260px;
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@utility pixelated { image-rendering: pixelated; shape-rendering: crispEdges; }
+
+@keyframes tick-spin { to { transform: rotate(360deg); } }
+@keyframes tick-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes marquee { to { transform: translateX(calc(-50% - 1.25rem)); } }
+.gear { animation: tick-spin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
+.gear-rev { animation: tick-spin-rev 12s linear infinite; transform-box: fill-box; transform-origin: center; }
+.blink { animation: blink 1s steps(1) infinite; }
+.marquee { animation: marquee 18s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .gear,.gear-rev,.blink,.marquee { animation: none; }
 }
 
-/* AYANN motion: slow, opacity-led and outside React. The watch hands are drawn on canvas. */
-@keyframes reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fade-out { to { opacity: 0; } }
-@keyframes digit-fade { from { opacity: .4; } to { opacity: 1; } }
-.reveal { animation: reveal 1400ms cubic-bezier(.2, .6, .2, 1) both; animation-delay: var(--delay, 0ms); }
-.watch-fade { animation: fade-in 2200ms ease-out 200ms both; }
-.watch-shadow { filter: drop-shadow(calc(5 * var(--px, 1px)) calc(12 * var(--px, 1px)) calc(14 * var(--px, 1px)) color-mix(in oklab, var(--foreground) 26%, transparent)); }
-.digit-fade { animation: digit-fade 500ms ease-out; }
+/* AYANN motion: transform-only, no animation library or per-frame React renders. */
+html { scroll-behavior: smooth; }
+@keyframes digit-enter { from { transform: translateY(4px); } to { transform: translateY(0); } }
+.digit-enter { animation: digit-enter 180ms ease-out; min-width: 2ch; }
+.entrance-ready { opacity: 0; transform: translateY(12px); transition: opacity 600ms ease, transform 600ms ease; }
+.entrance-ready.is-visible { opacity: 1; transform: none; }
+.pixel-button, .pixel-close { cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, color 160ms ease; }
+.pixel-button:active { transform: translate(4px, 4px); box-shadow: none; }
+.pixel-close:hover { color: var(--burgundy); transform: rotate(90deg); }
+@keyframes modal-in { from { opacity: 0; scale: .97; } to { opacity: 1; scale: 1; } }
+@keyframes modal-out { to { opacity: 0; scale: .97; } }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes overlay-out { to { opacity: 0; } }
 .waitlist-panel { max-height: calc(100dvh - 3rem); overflow-y: auto; }
-.waitlist-panel[data-state="open"], .waitlist-overlay[data-state="open"] { animation: fade-in 420ms ease-out; }
-.waitlist-panel[data-state="closed"], .waitlist-overlay[data-state="closed"] { animation: fade-out 300ms ease-in; }
-.waitlist-success { animation: fade-in 900ms ease-out both; }
+.waitlist-panel[data-state="open"] { animation: modal-in 240ms ease-out; }
+.waitlist-panel[data-state="closed"] { animation: modal-out 180ms ease-in; }
+.waitlist-overlay[data-state="open"] { animation: overlay-in 240ms ease-out; }
+.waitlist-overlay[data-state="closed"] { animation: overlay-out 180ms ease-in; }
+@keyframes celebrate { 0% { transform: translateY(8px) scale(.5); opacity: 0; } 60% { transform: translateY(-8px) scale(1.1); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.pixel-celebration span { animation: celebrate 600ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .entrance-ready { opacity: 1; transform: none; }
 }
