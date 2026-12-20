@@ -1,9 +1,6 @@
 import { getDatabase } from "@netlify/database";
 import type { Config } from "@netlify/functions";
-import { pageSize, syncRequest } from "../lib/waitlist-sync";
-
-// SHA-256 of the Apps Script user's random key. Empty disables all reads until paired.
-const fingerprint = "1366f069092b238555c600b794e990d26ddfab5c80316bb547974cd4c139a30d";
+import { fingerprint, pageSize, syncRequest } from "../lib/waitlist-sync";
 
 export default async (request: Request) =>
   syncRequest(request, fingerprint, async (after) => {

@@ -24,7 +24,7 @@ export async function submitWaitlist(input: WaitlistSubmission) {
   }
   // Anything other than the function's own JSON reply (a preview or a page) is never a registration.
   if (!payload || typeof payload !== "object") {
-    throw new Error("Email signup runs on AYANN's Netlify site. Your email has not been saved here.");
+    throw new Error("Signup is temporarily unavailable. Your email has not been saved here.");
   }
   if (response.ok && payload.ok === true) return;
   if (response.status === 400 && typeof payload.error === "string") throw new Error(payload.error);

@@ -1,0 +1,4 @@
+.output/
+.wrangler/
+.lovable/
+.env*

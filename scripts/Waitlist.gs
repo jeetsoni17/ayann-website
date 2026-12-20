@@ -1,5 +1,5 @@
 /** @OnlyCurrentDoc */
-const SOURCE = "https://ayann-website.netlify.app/api/waitlist-sync";
+const SOURCE = "https://ayann-website.vercel.app/api/waitlist-sync";
 
 function installWaitlist() {
   const sheet = waitlistSheet_();

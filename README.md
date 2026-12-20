@@ -47,7 +47,27 @@ Focus exclusively on the frontend design and countdown experience. Do not develo
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://ayann-website.lovable.app
+**Live app**: https://ayann-website.vercel.app
+
+### Vercel deployment
+
+Use the TanStack Start preset and Node.js 24. Vercel runs the Bun commands in
+`vercel.json`. Nitro automatically emits the Build Output API files. To deploy
+manually from a linked checkout, run `vercel deploy --prod`.
+
+The production project uses a private Vercel Blob store connected through
+`BLOB_READ_WRITE_TOKEN`. Initialize a **new** store once with an empty JSON
+array in `waitlist.json`. Never overwrite an existing waitlist. The signup
+route checks consent and uses conditional writes to prevent lost updates.
+Keep the production firewall rule on `/api/waitlist` at 5 requests per IP
+per minute. Preview builds have no production storage credentials.
+
+The spreadsheet's bound Apps Script is a separate copy of `scripts/Waitlist.gs`.
+For an existing installation, change only its SOURCE to
+`https://ayann-website.vercel.app/api/waitlist-sync`, save and run
+`syncWaitlist` to verify access. The existing timer and pairing still apply.
+The Vercel and Netlify stores are independent. Previous spreadsheet rows are
+preserved and matched by normalized email. Keep the spreadsheet private.
 
 ## Build with Lovable
 

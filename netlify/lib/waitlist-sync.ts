@@ -1,5 +1,8 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
+// SHA-256 of the Apps Script user's random key. Empty disables all reads until paired.
+export const fingerprint = "1366f069092b238555c600b794e990d26ddfab5c80316bb547974cd4c139a30d";
+
 type Page = { id: string; email: string; registered_at: string }[];
 export const pageSize = 500;
 
