@@ -1,4 +1,4 @@
-// AYANN hero watch, drawn pixel by pixel. Illustrative only: not a depiction of the real product.
+// AYAN hero watch, drawn pixel by pixel. Illustrative only: not a depiction of the real product.
 import { Pix, bayer, hash, hex, noise, rampOf, tone, type RGB } from "./pixel";
 
 export const WATCH_W = 320;
@@ -140,10 +140,10 @@ export function renderWatchBody(): Pix {
     const s = Math.sin(i * 6 * D2R), c = Math.cos(i * 6 * D2R);
     for (let r = i % 15 === 0 ? 18.5 : 20.5; r <= 22.5; r += 0.5) p.set(CX + s * r, CY + SUB_Y - c * r, TRACK);
   }
-  // AYANN, under twelve.
-  "AYANN".split("").forEach((letter, n) => {
+  // AYAN, under twelve.
+  "AYAN".split("").forEach((letter, n) => {
     (GLYPHS[letter] ?? []).forEach((row, gy) => {
-      for (let gx = 0; gx < row.length; gx++) if (row[gx] === "#") p.set(CX - 24 + n * 10 + gx, CY - 58 + gy, INK);
+      for (let gx = 0; gx < row.length; gx++) if (row[gx] === "#") p.set(CX - 19 + n * 10 + gx, CY - 58 + gy, INK);
     });
   });
   return p;

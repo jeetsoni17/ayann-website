@@ -8,10 +8,10 @@ import { WaitlistModal } from "@/components/waitlist-modal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AYANN — Good things take time" },
-      { name: "description", content: "AYANN watches, launching soon. Join the waitlist." },
-      { property: "og:title", content: "AYANN — Good things take time" },
-      { property: "og:description", content: "AYANN watches, launching soon." },
+      { title: "AYAN — Good things take time" },
+      { name: "description", content: "AYAN watches, launching soon. Join the waitlist." },
+      { property: "og:title", content: "AYAN — Good things take time" },
+      { property: "og:description", content: "AYAN watches, launching soon." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -60,7 +60,7 @@ function Digits({ value, label }: { value: number; label: string }) {
   const v = String(value).padStart(value > 99 ? 3 : 2, "0");
   return (
     <div className="flex min-w-0 flex-col">
-      <div className="relative font-digit leading-[0.78] text-[clamp(3rem,17vw,10rem)] lg:text-[clamp(4rem,11vw,12rem)]">
+      <div className="relative font-digit leading-[0.78] text-[clamp(3rem,17vw,10rem)] lg:text-[clamp(4rem,min(9vw,13vh),9rem)]">
         <span className="absolute inset-0 select-none text-foreground/[0.07]" aria-hidden>{"8".repeat(v.length)}</span>
         <span key={v} className="digit-enter relative inline-block tabular-nums">{v}</span>
       </div>
@@ -72,7 +72,7 @@ function Digits({ value, label }: { value: number; label: string }) {
 }
 
 function Colon() {
-  return <div aria-hidden className="blink self-start font-digit text-[clamp(3rem,17vw,10rem)] leading-[0.78] text-burgundy lg:text-[clamp(4rem,11vw,12rem)]">:</div>;
+  return <div aria-hidden className="blink self-start font-digit text-[clamp(3rem,17vw,10rem)] leading-[0.78] text-burgundy lg:text-[clamp(4rem,min(9vw,13vh),9rem)]">:</div>;
 }
 
 function Parallax({ depth, children, className = "" }: { depth: number; children: ReactNode; className?: string }) {
@@ -123,14 +123,14 @@ function Index() {
 
       <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-5 py-6 sm:px-10 lg:py-7">
         {/* top bar */}
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <header className="relative flex flex-col items-center gap-3 text-center">
           <div className="min-w-0">
-            <div className="flex items-baseline gap-3">
-              <span className="font-pixel text-xl font-bold tracking-tight sm:text-2xl">AYANN</span>
+            <div className="flex justify-center">
+              <span className="font-pixel text-3xl font-bold tracking-tight sm:text-4xl">AYAN</span>
             </div>
             <p className="mt-1 hidden sm:block font-pixel text-[9px] tracking-[0.3em] text-muted-foreground">GOOD THINGS TAKE TIME</p>
           </div>
-          <div className="flex items-center gap-2 border border-foreground px-3 py-2 font-pixel text-[9px] tracking-widest sm:text-[10px]">
+          <div className="flex items-center gap-2 lg:absolute lg:right-0 lg:top-1 border border-foreground px-3 py-2 font-pixel text-[9px] tracking-widest sm:text-[10px]">
             <span className="blink inline-block size-2 bg-burgundy" />
             <span className="hidden sm:inline">CURRENTLY WORKING AROUND THE CLOCK</span>
             <span className="sm:hidden">AROUND THE CLOCK</span>
@@ -139,17 +139,62 @@ function Index() {
 
         {/* main composition */}
         <main className="relative grid flex-1 grid-cols-1 gap-8 pt-8 lg:grid-cols-12 lg:gap-6 lg:pt-4">
-          {/* left: headline + countdown */}
-          <section className="entrance relative z-10 min-w-0 flex flex-col justify-between gap-6 lg:col-span-7">
+          {/* left: headline and waitlist */}
+          <section className="entrance relative z-10 min-w-0 flex flex-col justify-center gap-6 lg:gap-[9vh] lg:col-span-6">
             <h1 className="leading-[0.85]">
-              <span className="block font-pixel text-[clamp(1.75rem,9vw,5rem)] font-bold tracking-tight lg:text-[clamp(3rem,min(6vw,9vh),6.5rem)]">GOOD THINGS</span>
+              <span className="block font-pixel text-[clamp(1.75rem,9vw,5rem)] font-bold tracking-tight lg:text-[clamp(3rem,min(5.2vw,9vh),6.5rem)]">GOOD THINGS</span>
               <span className="flex items-end gap-4">
                 <span className="font-serif text-[clamp(2.75rem,13vw,7rem)] italic leading-[0.8] text-burgundy lg:text-[clamp(4rem,12vh,9rem)]">take</span>
-                <span className="font-pixel text-[clamp(1.75rem,9vw,5rem)] font-bold tracking-tight lg:text-[clamp(3rem,min(6vw,9vh),6.5rem)]">TIME.</span>
+                <span className="font-pixel text-[clamp(1.75rem,9vw,5rem)] font-bold tracking-tight lg:text-[clamp(3rem,min(5.2vw,9vh),6.5rem)]">TIME.</span>
               </span>
             </h1>
 
-            <div className="mt-2 lg:mt-0">
+            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-6 lg:mt-0">
+              <div>
+                <WaitlistModal><button
+                  type="button"
+                  className="pixel-button group relative bg-foreground px-7 py-4 font-pixel text-base font-bold tracking-widest text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
+                >
+                  <span className="mr-3 inline-block group-hover:blink">▶</span>I HAVE TIME.
+                </button></WaitlistModal>
+                <p className="mt-3 font-serif text-base italic text-muted-foreground">
+                  Join the launch waitlist.
+                </p>
+              </div>
+              <p className="max-w-[16rem] font-pixel text-[9px] leading-relaxed tracking-widest text-muted-foreground">
+                AYAN · GOOD THINGS TAKE TIME
+              </p>
+            </div>
+          </section>
+
+          {/* right: watch and countdown */}
+          <section className="entrance flex min-w-0 flex-col justify-center lg:col-span-6" aria-label="Watch and launch countdown">
+            <div className="relative min-h-[min(110vw,580px)] flex-1 lg:min-h-[300px] lg:max-h-[680px]">
+              <div className="absolute inset-x-6 top-6 bottom-6 border border-foreground/15 lg:inset-x-2" aria-hidden />
+              <span className="absolute left-0 top-10 hidden sm:block font-pixel text-[9px] tracking-[0.3em] text-muted-foreground [writing-mode:vertical-rl]">FIG. 01 — THE TIMEKEEPER</span>
+
+              <Parallax depth={10} className="absolute inset-x-0 inset-y-3 pixelated">
+                <HeroWatch>
+                  <div className="absolute top-2 right-0">
+                    <Atelier className="-scale-x-100" />
+                  </div>
+                  <div className="absolute bottom-2 left-0">
+                    <Atelier />
+                    <p className="mt-1 font-pixel text-[9px] tracking-widest text-muted-foreground">
+                      <span className="hidden xl:inline">M. ARTISAN · </span>ON SHIFT<span className="blink">_</span>
+                    </p>
+                  </div>
+                </HeroWatch>
+              </Parallax>
+
+              <Parallax depth={-14} className="absolute left-1 top-[26%] size-7 sm:left-8 sm:top-[20%] sm:size-10">
+                <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} className="gear-rev" tone="fill-burgundy" /></svg>
+              </Parallax>
+              <Parallax depth={-30} className="absolute bottom-[22%] right-0 size-8 sm:size-14">
+                <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} tone="fill-foreground" /></svg>
+              </Parallax>
+            </div>
+            <div className="mt-2 w-full">
               <div className="mb-3 flex items-center gap-3 font-pixel text-[10px] tracking-[0.25em]">
                 <span className="bg-foreground px-2 py-1 text-background">T-MINUS</span>
                 <span className="h-px flex-1 bg-foreground/30" />
@@ -165,50 +210,6 @@ function Index() {
                 <div className="min-w-0 text-burgundy"><Digits value={s} label="SEC" /></div>
               </div>}
             </div>
-
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-6 lg:mt-0">
-              <div>
-                <WaitlistModal><button
-                  type="button"
-                  className="pixel-button group relative bg-foreground px-7 py-4 font-pixel text-base font-bold tracking-widest text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
-                >
-                  <span className="mr-3 inline-block group-hover:blink">▶</span>I HAVE TIME.
-                </button></WaitlistModal>
-                <p className="mt-3 font-serif text-base italic text-muted-foreground">
-                  Join the launch waitlist.
-                </p>
-              </div>
-              <p className="max-w-[16rem] font-pixel text-[9px] leading-relaxed tracking-widest text-muted-foreground">
-                AYANN · GOOD THINGS TAKE TIME
-              </p>
-            </div>
-          </section>
-
-          {/* right: watch */}
-          <section className="entrance relative flex min-h-[min(125vw,620px)] items-center justify-center lg:col-span-5 lg:min-h-[min(65vh,640px)]" aria-label="Watch illustration">
-            <div className="absolute inset-x-6 top-6 bottom-6 border border-foreground/15 lg:inset-x-2" aria-hidden />
-            <span className="absolute left-0 top-10 hidden sm:block font-pixel text-[9px] tracking-[0.3em] text-muted-foreground [writing-mode:vertical-rl]">FIG. 01 — THE TIMEKEEPER</span>
-
-            <Parallax depth={10} className="absolute inset-x-0 inset-y-3 pixelated">
-              <HeroWatch>
-                <div className="absolute bottom-2 left-0">
-                  <Atelier />
-                  <p className="mt-1 font-pixel text-[9px] tracking-widest text-muted-foreground">
-                    <span className="hidden xl:inline">M. ARTISAN · </span>ON SHIFT<span className="blink">_</span>
-                  </p>
-                </div>
-              </HeroWatch>
-            </Parallax>
-
-            <Parallax depth={-22} className="absolute right-2 top-[8%] size-16 sm:size-20">
-              <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} /></svg>
-            </Parallax>
-            <Parallax depth={-14} className="absolute left-1 top-[26%] size-7 sm:left-8 sm:top-[20%] sm:size-10">
-              <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} className="gear-rev" tone="fill-burgundy" /></svg>
-            </Parallax>
-            <Parallax depth={-30} className="absolute bottom-[22%] right-0 size-12">
-              <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} tone="fill-foreground/40" /></svg>
-            </Parallax>
           </section>
         </main>
 
