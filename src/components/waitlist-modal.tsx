@@ -52,9 +52,9 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
         <Dialog.Overlay className="waitlist-overlay fixed inset-0 z-50 bg-foreground/60" />
         <Dialog.Content className="waitlist-panel pixel-grid fixed left-1/2 top-1/2 z-50 w-[calc(100%-2.5rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 border-2 border-foreground bg-background p-6 text-foreground shadow-[8px_8px_0_var(--burgundy)] sm:p-10" onOpenAutoFocus={(event) => { event.preventDefault(); emailInput.current?.focus(); }}>
           <Dialog.Close aria-label="Close waitlist" className="pixel-close absolute right-3 top-3 border border-foreground px-2 py-1 font-pixel text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy">×</Dialog.Close>
-          <p className="mb-5 font-pixel text-xs tracking-[0.3em] text-burgundy">AYAN / LAUNCH LIST</p>
+          <p className="mb-5 font-pixel text-xs tracking-[0.3em] text-burgundy">AYANN / LAUNCH LIST</p>
           <Dialog.Title className="pr-4 font-pixel text-2xl font-bold leading-tight sm:text-3xl">{status === "success" ? "YOU'RE AHEAD OF TIME." : "YOU'RE RIGHT ON TIME."}</Dialog.Title>
-          <Dialog.Description className="mt-4 font-serif text-xl italic">{status === "success" ? "You're officially on the waitlist. We'll see you at launch." : "Be among the first to know when AYAN arrives."}</Dialog.Description>
+          <Dialog.Description className="mt-4 font-serif text-xl italic">{status === "success" ? "You're officially on the waitlist. We'll see you at launch." : "Be among the first to know when AYANN arrives."}</Dialog.Description>
           {status === "success" ? (
             <div className="pixel-celebration mt-8 flex justify-center gap-5 text-burgundy" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ animationDelay: `${i * 80}ms` }} className="font-pixel text-2xl">✦</span>)}</div>
           ) : (
@@ -66,9 +66,9 @@ export function WaitlistModal({ children }: { children: ReactNode }) {
               </div>
               <label className="flex items-start gap-3 font-serif text-base leading-snug">
                 <input name="consent" type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setError(""); }} disabled={status === "loading"} className="mt-1 size-4 shrink-0 accent-burgundy" />
-                <span>I agree to receive launch-related email notifications from AYAN.</span>
+                <span>I agree to receive launch-related email notifications from AYANN.</span>
               </label>
-              <p id="waitlist-privacy" className="font-serif text-sm text-muted-foreground">Your email is used only for AYAN launch updates and is never shown publicly. You can unsubscribe from launch emails.</p>
+              <p id="waitlist-privacy" className="font-serif text-sm text-muted-foreground">Your email is used only for AYANN launch updates and is never shown publicly. You can unsubscribe from launch emails.</p>
               {error && <p id="waitlist-error" role="alert" className="font-serif text-base text-burgundy">{error}</p>}
               <button type="submit" disabled={status === "loading"} className="pixel-button w-full bg-foreground px-6 py-4 font-pixel text-sm font-bold tracking-widest text-background shadow-[4px_4px_0_var(--burgundy)] disabled:cursor-wait disabled:opacity-60">{status === "loading" ? "COUNTING YOU IN…" : "COUNT ME IN."}</button>
               <div role="status" className="sr-only">{status === "loading" ? "Saving your registration" : ""}</div>

@@ -84,8 +84,8 @@
 
 :root {
   --radius: 0rem;
-  --background: oklch(0.965 0.018 85);
-  --foreground: oklch(0.16 0.01 60);
+  --background: #e7dcca;
+  --foreground: #331819;
   --burgundy: oklch(0.38 0.13 18);
   --ivory-deep: oklch(0.925 0.025 82);
   --card: oklch(1 0 0);

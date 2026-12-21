@@ -82,11 +82,25 @@ export const HeroWatch = memo(function HeroWatch({ children }: { children?: Reac
 });
 
 /** Decorative; sized by the --px set on the watch stage so both drawings share one pixel size. */
-export const Atelier = memo(function Atelier({ className = "" }: { className?: string }) {
+export const Atelier = memo(function Atelier({ className = "", hammer = false }: { className?: string; hammer?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const target = canvas.current, paint = scratchFor(ATELIER_W, ATELIER_H);
     if (!target || !paint) return;
+    if (hammer) {
+      // Slow backswing, quick strike, short rebound and rest.
+      const poses = [0.12, 0.25, 0.45, 0.7, 0.9, 1, 0.8, 0.42, 0, 0.2];
+      const frames = poses.map(lift => renderAtelier(0, lift));
+      const cycle = [0, 1, 2, 3, 4, 5, 5, 5, 6, 7, 8, 9, 0, 0, 0, 0];
+      paint(target, frames[3]!);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let step = 3;
+      const timer = window.setInterval(() => {
+        step = (step + 1) % cycle.length;
+        paint(target, frames[cycle[step]!]!);
+      }, 80);
+      return () => clearInterval(timer);
+    }
     const frames = [renderAtelier(0), renderAtelier(1)] as const;
     paint(target, frames[0]);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -96,6 +110,6 @@ export const Atelier = memo(function Atelier({ className = "" }: { className?: s
       back = window.setTimeout(() => paint(target, frames[0]), 520);
     }, 5200);
     return () => { clearInterval(id); clearTimeout(back); };
-  }, []);
+  }, [hammer]);
   return <canvas ref={canvas} width={ATELIER_W * 3} height={ATELIER_H * 3} aria-hidden="true" className={className} style={{ width: `calc(${ATELIER_W} * var(--px, 1px))`, height: `calc(${ATELIER_H} * var(--px, 1px))` }} />;
 });

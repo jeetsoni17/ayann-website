@@ -8,10 +8,10 @@ import { WaitlistModal } from "@/components/waitlist-modal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AYAN — Good things take time" },
-      { name: "description", content: "AYAN watches, launching soon. Join the waitlist." },
-      { property: "og:title", content: "AYAN — Good things take time" },
-      { property: "og:description", content: "AYAN watches, launching soon." },
+      { title: "AYANN — Good things take time" },
+      { name: "description", content: "AYANN watches, launching soon. Join the waitlist." },
+      { property: "og:title", content: "AYANN — Good things take time" },
+      { property: "og:description", content: "AYANN watches, launching soon." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -126,7 +126,7 @@ function Index() {
         <header className="relative flex flex-col items-center gap-3 text-center">
           <div className="min-w-0">
             <div className="flex justify-center">
-              <span className="font-pixel text-3xl font-bold tracking-tight sm:text-4xl">AYAN</span>
+              <span className="font-pixel text-3xl font-bold tracking-tight sm:text-4xl">AYANN</span>
             </div>
             <p className="mt-1 hidden sm:block font-pixel text-[9px] tracking-[0.3em] text-muted-foreground">GOOD THINGS TAKE TIME</p>
           </div>
@@ -162,7 +162,7 @@ function Index() {
                 </p>
               </div>
               <p className="max-w-[16rem] font-pixel text-[9px] leading-relaxed tracking-widest text-muted-foreground">
-                AYAN · GOOD THINGS TAKE TIME
+                AYANN · GOOD THINGS TAKE TIME
               </p>
             </div>
           </section>
@@ -179,7 +179,7 @@ function Index() {
                     <Atelier className="-scale-x-100" />
                   </div>
                   <div className="absolute bottom-2 left-0">
-                    <Atelier />
+                    <Atelier hammer />
                     <p className="mt-1 font-pixel text-[9px] tracking-widest text-muted-foreground">
                       <span className="hidden xl:inline">M. ARTISAN · </span>ON SHIFT<span className="blink">_</span>
                     </p>
