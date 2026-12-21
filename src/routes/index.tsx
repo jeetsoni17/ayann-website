@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { countdownParts, launchDateLabel } from "@/lib/launch";
+import { ATELIER_W } from "@/components/watch/atelier-art";
 import { HammerArtisan } from "@/components/watch/hammer-artisan";
 import { Atelier, HeroWatch } from "@/components/watch/hero-watch";
 import { WaitlistModal } from "@/components/waitlist-modal";
@@ -179,7 +180,7 @@ function Index() {
                   <div className="absolute top-2 right-0">
                     <Atelier className="-scale-x-100" />
                   </div>
-                  <div className="absolute bottom-2 left-0 w-[32%] max-w-44">
+                  <div className="absolute bottom-2 left-0" style={{ width: `calc(${ATELIER_W} * var(--px, 1px))` }}>
                     <HammerArtisan />
                     <p className="mt-1 whitespace-nowrap font-pixel text-[9px] tracking-widest text-muted-foreground">
                       <span className="hidden xl:inline">M. ARTISAN · </span>ON SHIFT<span className="blink">_</span>
