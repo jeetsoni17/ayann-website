@@ -132,10 +132,9 @@ function Index() {
             </div>
             <p className="mt-1 hidden sm:block font-pixel text-[9px] tracking-[0.3em] text-muted-foreground">GOOD THINGS TAKE TIME</p>
           </div>
-          <div className="flex items-center gap-2 lg:absolute lg:right-0 lg:top-1 border border-foreground px-3 py-2 font-pixel text-[9px] tracking-widest sm:text-[10px]">
+          <div className="hidden sm:flex items-center gap-2 lg:absolute lg:right-0 lg:top-1 border border-foreground px-3 py-2 font-pixel text-[10px] tracking-widest">
             <span className="blink inline-block size-2 bg-burgundy" />
-            <span className="hidden sm:inline">CURRENTLY WORKING AROUND THE CLOCK</span>
-            <span className="sm:hidden">AROUND THE CLOCK</span>
+            <span>CURRENTLY WORKING AROUND THE CLOCK</span>
           </div>
         </header>
 
@@ -163,7 +162,7 @@ function Index() {
                   Join the launch waitlist.
                 </p>
               </div>
-              <p className="max-w-[16rem] font-pixel text-[9px] leading-relaxed tracking-widest text-muted-foreground">
+              <p className="hidden sm:block max-w-[16rem] font-pixel text-[9px] leading-relaxed tracking-widest text-muted-foreground">
                 AYANN · GOOD THINGS TAKE TIME
               </p>
             </div>
