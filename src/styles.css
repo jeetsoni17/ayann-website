@@ -212,3 +212,30 @@ html { scroll-behavior: smooth; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .entrance-ready { opacity: 1; transform: none; }
 }
+
+/* Land the hammer on the workpiece, flash the chips, then lift for the next tap. */
+@keyframes artisan-strike {
+  0%, 15%, 100% { transform: rotate(0deg); }
+  36%, 43% { transform: rotate(-20deg); }
+  58%, 63% { transform: rotate(95deg); }
+  71% { transform: rotate(58deg); }
+  78% { transform: rotate(68deg); }
+}
+@keyframes artisan-nod {
+  0%, 47%, 80%, 100% { transform: none; }
+  58%, 65% { transform: translateY(1px); }
+}
+@keyframes artisan-sparks {
+  0%, 57%, 76%, 100% { opacity: 0; }
+  58% { opacity: 1; transform: translate(-1px, 1px); }
+  66% { opacity: 1; transform: translate(1px, -1px); }
+}
+.artisan-sparks { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .artisan-hammer {
+    transform-origin: 22.5px 12px;
+    animation: artisan-strike 1.3s steps(5) infinite;
+  }
+  .artisan-head { animation: artisan-nod 1.3s steps(1) infinite; }
+  .artisan-sparks { animation: artisan-sparks 1.3s steps(1) infinite; }
+}
