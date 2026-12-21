@@ -84,7 +84,7 @@
 
 :root {
   --radius: 0rem;
-  --background: #e7dcca;
+  --background: oklch(0.965 0.018 85);
   --foreground: #331819;
   --burgundy: oklch(0.38 0.13 18);
   --ivory-deep: oklch(0.925 0.025 82);
