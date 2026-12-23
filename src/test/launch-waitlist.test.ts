@@ -3,19 +3,20 @@ import { countdownParts, handAngles, launchConfig, launchDateLabel, launchTimest
 import { waitlistSchema } from "@/lib/waitlist";
 
 describe("AYANN fixed launch countdown", () => {
-  it("has exactly 31 days between start and launch", () => {
-    expect(launchTimestamp - Date.parse(launchConfig.startAt)).toBe(31 * 86400000);
+  it("has exactly 30 days between start and launch", () => {
+    expect(countdownParts(null)).toMatchObject({ d: 30, h: 0, m: 0, s: 0 });
+    expect(launchTimestamp - Date.parse(launchConfig.startAt)).toBe(30 * 86400000);
   });
   it("uses the same absolute instant across timezones", () => {
-    expect(countdownParts(Date.parse("2027-01-13T13:11:59+01:00"))).toEqual(countdownParts(Date.parse("2027-01-13T12:11:59Z")));
-    expect(countdownParts(Date.parse("2027-01-13T12:11:59Z"))).toMatchObject({ d: 0, h: 0, m: 0, s: 1, complete: false });
+    expect(countdownParts(Date.parse("2027-01-22T20:27:59+01:00"))).toEqual(countdownParts(Date.parse("2027-01-22T19:27:59Z")));
+    expect(countdownParts(Date.parse("2027-01-22T19:27:59Z"))).toMatchObject({ d: 0, h: 0, m: 0, s: 1, complete: false });
   });
   it("never goes negative and completes at launch", () => {
     expect(countdownParts(launchTimestamp)).toEqual({ d: 0, h: 0, m: 0, s: 0, complete: true });
     expect(countdownParts(launchTimestamp + 86400000)).toEqual(countdownParts(launchTimestamp));
   });
   it("shows the launch date in India Standard Time", () => {
-    expect(launchDateLabel).toBe("13 January 2027 · 17:42 IST");
+    expect(launchDateLabel).toBe("23 January 2027 · 00:58 IST");
   });
 });
 describe("Clockwise watch hands", () => {

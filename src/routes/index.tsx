@@ -120,7 +120,7 @@ function Index() {
     <div ref={root} className="pixel-grid relative min-h-screen overflow-hidden bg-background text-foreground">
       {/* corner emblems */}
       {["left-2 top-2", "right-2 top-2", "left-2 bottom-2", "right-2 bottom-2"].map((c) => (
-        <img key={c} src="/ayann-emblem.svg" alt="" className={`absolute ${c} w-[18px] sm:w-6`} />
+        <img key={c} src="/ayann-emblem.svg" alt="" className={`absolute ${c} w-[15px] sm:w-5`} />
       ))}
 
       <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-5 pt-6 pb-9 sm:px-10 sm:pb-6 lg:py-7">
@@ -154,12 +154,15 @@ function Index() {
               <div>
                 <WaitlistModal><button
                   type="button"
-                  className="pixel-button group relative bg-foreground px-7 py-4 font-pixel text-base font-bold tracking-widest text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
+                  className="pixel-button group relative inline-flex items-center gap-3 whitespace-nowrap bg-foreground px-4 py-4 font-pixel text-xs font-bold tracking-wider min-[370px]:text-sm sm:px-6 sm:text-base text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
                 >
-                  <span className="mr-3 inline-block group-hover:blink">▶</span>I HAVE TIME.
+                  JOIN THE WAITLIST
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
+                    <path d="M1 8h12V6h-2V4H9V2h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H9v-2h2v-2h2v-2H1z" />
+                  </svg>
                 </button></WaitlistModal>
                 <p className="mt-3 font-serif text-base italic text-muted-foreground">
-                  Join the launch waitlist.
+                  Get an email when we launch.
                 </p>
               </div>
               <p className="hidden sm:block max-w-[16rem] font-pixel text-[9px] leading-relaxed tracking-widest text-muted-foreground">

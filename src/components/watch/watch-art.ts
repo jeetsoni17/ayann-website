@@ -15,7 +15,6 @@ const DIAL = rampOf("#cdc0a3", "#d9cdb2", "#e3d9c1", "#ebe3ce", "#f1eada", "#f6f
 const LEATHER = rampOf("#27060c", "#380a14", "#48101b", "#591522", "#661928", "#751D2D", "#863040");
 const STITCH = hex("#9a5a63");
 const TRACK = hex("#6d6258");
-const EMBLEM_GOLD = hex("#A47A36");
 const HAND_DARK = hex("#211D1A"), HAND_LIGHT = hex("#52483f");
 const WINE_DARK = hex("#591522");
 const SHADOW: RGB = [84, 62, 34];
@@ -115,17 +114,6 @@ export function renderWatchBody(): Pix {
       if (ds > 19) t += ((ds - 19) / 6) * (sl > 0 ? -0.3 * sl : -0.12 * sl);
     }
     p.set(x, y, tone(DIAL, t, x, y));
-    // Interlaced petals on the ivory chapter ring. Leave clear space for the
-    // applied emblem under twelve and the recessed small-seconds dial.
-    // End both arcs at petal tips so the engraving has no cut edges.
-    const latitude = Math.atan2(py, Math.abs(px));
-    if (d >= 42 && d <= 70 && latitude >= -67.5 * D2R && latitude <= 52.5 * D2R) {
-      const petal = Math.cos(12 * ang);
-      const offset = Math.abs(d - 56);
-      if (Math.abs(offset - 12 * Math.abs(petal)) < 0.75) p.set(x, y, EMBLEM_GOLD, 115);
-      else if (Math.abs(offset - 9 * Math.abs(petal)) < 0.6) p.set(x, y, WINE_DARK, 54);
-      else if (offset < 9 * Math.abs(petal)) p.set(x, y, petal > 0 ? WINE_DARK : EMBLEM_GOLD, 18);
-    }
   }
 
   // Applied indices and their soft shadows.
@@ -169,8 +157,8 @@ export type HandAngles = { hour: number; minute: number; second: number };
 export function drawHands(p: Pix, a: HandAngles, glint: number | null) {
   const hands: Hand[] = [
     { cx: CX, cy: CY + SUB_Y, angle: a.second * D2R, length: 19, tail: 6, half: (u) => (u < -2 ? 1.1 : 0.55), light: HAND_DARK, dark: HAND_DARK },
-    { cx: CX, cy: CY, angle: a.hour * D2R, length: 58, tail: 6, half: (u) => (u < 0 ? 2.2 : u < 16 ? 2.2 + (u / 16) * 2.6 : 4.8 * (1 - (u - 16) / 42) + 0.5), light: HAND_LIGHT, dark: HAND_DARK },
-    { cx: CX, cy: CY, angle: a.minute * D2R, length: 90, tail: 8, half: (u) => (u < 0 ? 1.8 : u < 20 ? 1.8 + (u / 20) * 1.9 : 3.7 * (1 - (u - 20) / 70) + 0.5), light: HAND_LIGHT, dark: HAND_DARK },
+    { cx: CX, cy: CY, angle: a.hour * D2R, length: 57, tail: 3, half: (u) => Math.min(2.9, 0.5 + (57 - u) * 0.35), light: HAND_LIGHT, dark: HAND_DARK },
+    { cx: CX, cy: CY, angle: a.minute * D2R, length: 89, tail: 3, half: (u) => Math.min(1.8, 0.5 + (89 - u) * 0.35), light: HAND_LIGHT, dark: HAND_DARK },
   ];
   for (const h of hands) drawHand(p, h, true);
   for (const h of hands) drawHand(p, h, false);
