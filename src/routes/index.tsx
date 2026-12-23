@@ -130,7 +130,7 @@ function Index() {
             <div className="flex justify-center">
               <span className="font-pixel text-3xl font-bold tracking-tight sm:text-4xl">AYANN</span>
             </div>
-            <p lang="hi" className="brand-hindi mt-1 hidden sm:block">अयन</p>
+            <p lang="hi" className="brand-hindi mt-1 hidden sm:flex">अयन</p>
           </div>
           <div className="hidden sm:flex items-center gap-2 lg:absolute lg:right-0 lg:top-1 border border-foreground px-3 py-2 font-pixel text-[10px] tracking-widest">
             <span className="blink inline-block size-2 bg-burgundy" />

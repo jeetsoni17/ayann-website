@@ -249,8 +249,25 @@ html { scroll-behavior: smooth; }
 }
 
 .brand-hindi {
-  font: 400 1.625rem/1 "Tiro Devanagari Hindi", serif;
-  letter-spacing: 0.32em;
-  padding-inline-start: 0.32em;
-  color: #885707;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font: 400 1.125rem/1.1 "Tiro Devanagari Hindi", serif;
+  letter-spacing: 0.24em;
+  color: var(--burgundy);
+}
+
+.brand-hindi::before,
+.brand-hindi::after {
+  transform: translateY(-0.15em);
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+/* Balance the trailing letter spacing on the final glyph. */
+.brand-hindi::after {
+  margin-inline-start: -0.24em;
 }
