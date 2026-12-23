@@ -239,3 +239,18 @@ html { scroll-behavior: smooth; }
   .artisan-head { animation: artisan-nod 1.3s steps(1) infinite; }
   .artisan-sparks { animation: artisan-sparks 1.3s steps(1) infinite; }
 }
+
+/* Only the three letters in the AYANN wordmark are bundled. */
+@font-face {
+  font-family: "Tiro Devanagari Hindi";
+  src: url("/fonts/tiro/ayan.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+0905, U+0928, U+092F;
+}
+
+.brand-hindi {
+  font: 400 1.625rem/1 "Tiro Devanagari Hindi", serif;
+  letter-spacing: 0.32em;
+  padding-inline-start: 0.32em;
+  color: #885707;
+}
