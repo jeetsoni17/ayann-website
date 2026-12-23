@@ -118,12 +118,12 @@ function Index() {
 
   return (
     <div ref={root} className="pixel-grid relative min-h-screen overflow-hidden bg-background text-foreground">
-      {/* corner registration marks */}
-      {["left-3 top-3", "right-3 top-3", "left-3 bottom-3", "right-3 bottom-3"].map((c) => (
-        <span key={c} className={`absolute ${c} size-2 bg-foreground`} aria-hidden />
+      {/* corner emblems */}
+      {["left-2 top-2", "right-2 top-2", "left-2 bottom-2", "right-2 bottom-2"].map((c) => (
+        <img key={c} src="/ayann-emblem.svg" alt="" className={`absolute ${c} w-[18px] sm:w-6`} />
       ))}
 
-      <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-5 py-6 sm:px-10 lg:py-7">
+      <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-5 pt-6 pb-9 sm:px-10 sm:pb-6 lg:py-7">
         {/* top bar */}
         <header className="relative flex flex-col items-center gap-3 text-center">
           <div className="min-w-0">

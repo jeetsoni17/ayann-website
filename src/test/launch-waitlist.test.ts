@@ -18,21 +18,21 @@ describe("AYANN fixed launch countdown", () => {
     expect(launchDateLabel).toBe("13 January 2027 · 17:42 IST");
   });
 });
-describe("Anticlockwise watch hands", () => {
-  it("point at the time left until launch", () => {
-    expect(handAngles(15_000)).toMatchObject({ second: 90 });
-    expect(handAngles(15 * 60_000)).toMatchObject({ second: 0, minute: 90 });
-    expect(handAngles(3 * 3_600_000)).toEqual({ second: 0, minute: 0, hour: 90 });
+describe("Clockwise watch hands", () => {
+  it("reach nine a quarter turn before launch", () => {
+    expect(handAngles(15_000)).toMatchObject({ second: 270 });
+    expect(handAngles(15 * 60_000)).toMatchObject({ second: 0, minute: 270 });
+    expect(handAngles(3 * 3_600_000)).toEqual({ second: 0, minute: 0, hour: 270 });
   });
-  it("travel from twelve towards eleven as time passes", () => {
+  it("travel from twelve towards one as time passes", () => {
     for (const unit of [1000, 60_000, 3_600_000]) {
       const before = handAngles(20 * unit), after = handAngles(19 * unit);
-      expect(after.second).toBeLessThanOrEqual(before.second);
-      expect(after.minute).toBeLessThanOrEqual(before.minute);
-      expect(after.hour).toBeLessThan(before.hour);
+      expect(after.second).toBeGreaterThanOrEqual(before.second);
+      expect(after.minute).toBeGreaterThanOrEqual(before.minute);
+      expect(after.hour).toBeGreaterThan(before.hour);
     }
-    expect(handAngles(60_500).second).toBeCloseTo(3);
-    expect(handAngles(59_500).second).toBeCloseTo(357);
+    expect(handAngles(60_500).second).toBeCloseTo(357);
+    expect(handAngles(59_500).second).toBeCloseTo(3);
   });
   it("keep 60 s, 60 min and 12 h per revolution and rest at twelve after launch", () => {
     expect(handAngles(60_000).second).toBe(0);

@@ -31,7 +31,7 @@ use the editor.
 
 ## AYANN implementation rules
 - Keep launch timestamps in `src/lib/launch.ts` as explicit ISO instants; never derive them from runtime or deployment time, so refreshes cannot restart the timer.
-- Watch hands come from `handAngles(remaining time)` and are redrawn on canvas with requestAnimationFrame in `src/components/watch/`; never use a free-running CSS rotation or React state per frame, so the hands stay anticlockwise and cannot jump.
+- Watch hands come from `handAngles(remaining time)` and are redrawn on canvas with requestAnimationFrame in `src/components/watch/`; never use a free-running CSS rotation or React state per frame, so the hands stay clockwise and cannot jump.
 - Illustrations are drawn procedurally on a fixed pixel grid with palette ramps and ordered dithering (`src/components/watch/pixel.ts`); page type and UI stay non-pixel. Why: one consistent pixel density and no image assets to keep in sync.
 - The waitlist posts JSON to the Netlify Function at `/api/waitlist` (`netlify/functions/waitlist.ts`, `@netlify/database`, migration in `netlify/database/migrations`); it is not a TanStack server function and does not run in the Lovable preview. Validate with the shared Zod schema on both sides and show success only on the function's own `{ ok: true }` reply.
 - Preserve `bun run build`, the `dist` publish directory, the `main` branch and GitHub synchronization.

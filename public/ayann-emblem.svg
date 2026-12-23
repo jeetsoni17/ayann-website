@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="176 30 274 349">
+  <title>AYANN</title>
+  <g fill="#A47A36" stroke="#A47A36" stroke-linejoin="round" stroke-width="5">
+    <path id="frame" d="M292 80 L180 160 L222 319 Q246 351 313 375 Q380 351 404 319 L446 160 L335 80 L434 165 L398 315 Q374 342 313 364 Q252 342 228 315 L192 165 Z"/>
+    <path id="star" d="M313 34 L320 62 L341 68 L321 75 L326 83 L317 79 L313 103 L308 79 L300 83 L306 75 L286 68 L306 62 Z"/>
+    <path id="central" d="M313 110 L317 320 L308 320 Z"/>
+    <path id="left_inner" d="M252 170 L305 320 L298 323 Z"/>
+    <path id="right_inner" d="M374 170 L328 323 L321 320 Z"/>
+    <path id="left_middle" d="M218 219 L296 325 L289 330 Z"/>
+    <path id="right_middle" d="M409 219 L337 330 L330 325 Z"/>
+    <path id="left_outer" d="M222 283 L287 334 L282 341 Z"/>
+    <path id="right_outer" d="M405 283 L344 341 L339 334 Z"/>
+    <path id="arc" d="M278 349 C278 332 293 319 313 319 C333 319 349 332 349 349 L343 349 C343 335 330 325 313 325 C296 325 284 335 284 349 Z"/>
+  </g>
+</svg>

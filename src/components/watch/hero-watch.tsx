@@ -72,8 +72,14 @@ export const HeroWatch = memo(function HeroWatch({ children }: { children?: Reac
 
   return (
     <div ref={stage} className="relative flex size-full items-center justify-center">
-      <div className="watch-fade relative shrink-0" role="img" aria-label="Pixel-art illustration of a gold dress watch on an oxblood leather strap, its hands turning anticlockwise" style={{ width: `calc(${WATCH_W} * var(--px, 1px))`, height: `calc(${WATCH_H} * var(--px, 1px))` }}>
+      <div className="watch-fade relative shrink-0" role="img" aria-label="Pixel-art illustration of a gold dress watch on an oxblood leather strap, with the AYANN emblem and clockwise hands" style={{ width: `calc(${WATCH_W} * var(--px, 1px))`, height: `calc(${WATCH_H} * var(--px, 1px))` }}>
         <canvas ref={body} className="watch-shadow absolute inset-0 size-full" />
+        <img
+          src="/ayann-emblem.svg"
+          alt=""
+          className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 [image-rendering:auto]"
+          style={{ top: `${(WATCH_H / 2 - 48) / WATCH_H * 100}%`, width: `${30 / WATCH_W * 100}%` }}
+        />
         <canvas ref={hands} className="absolute inset-0 size-full" />
       </div>
       {children}

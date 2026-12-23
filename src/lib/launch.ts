@@ -13,17 +13,14 @@ const launchPart = (options: Intl.DateTimeFormatOptions) =>
 // "13 January 2027 · 17:42 IST", always in the launch time zone, whatever the visitor's own.
 export const launchDateLabel = `${launchPart({ day: "numeric", month: "long", year: "numeric" })} · ${launchPart({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" })} IST`;
 
-/**
- * Watch-hand angles in degrees clockwise from twelve, taken from the time left until launch.
- * As the time left shrinks every angle shrinks, so the hands travel anticlockwise:
- * seconds once per 60 s, minutes once per 60 min, hours once per 12 h. At launch all rest at twelve.
- */
+/** Sweep clockwise toward twelve at launch, then stop there. */
 export function handAngles(remainingMs: number) {
   const left = Math.max(0, remainingMs);
+  const angle = (period: number) => ((period - left % period) % period) * 360 / period;
   return {
-    second: ((left / 1000) % 60) * 6,
-    minute: ((left / 60000) % 60) * 6,
-    hour: ((left / 3600000) % 12) * 30,
+    second: angle(60_000),
+    minute: angle(3_600_000),
+    hour: angle(43_200_000),
   };
 }
 

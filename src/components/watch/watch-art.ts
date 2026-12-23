@@ -15,17 +15,11 @@ const DIAL = rampOf("#cdc0a3", "#d9cdb2", "#e3d9c1", "#ebe3ce", "#f1eada", "#f6f
 const LEATHER = rampOf("#27060c", "#380a14", "#48101b", "#591522", "#661928", "#751D2D", "#863040");
 const STITCH = hex("#9a5a63");
 const TRACK = hex("#6d6258");
-const INK = hex("#3a322c");
+const EMBLEM_GOLD = hex("#A47A36");
 const HAND_DARK = hex("#211D1A"), HAND_LIGHT = hex("#52483f");
-const WINE = hex("#751D2D"), WINE_DARK = hex("#591522");
+const WINE_DARK = hex("#591522");
 const SHADOW: RGB = [84, 62, 34];
 const GLINT = hex("#fffaf0");
-
-const GLYPHS: Record<string, string[]> = {
-  A: ["...#...", "...#...", "..#.#..", "..#.#..", ".#...#.", ".#####.", ".#...#.", "#.....#", "#.....#"],
-  Y: ["#.....#", "#.....#", ".#...#.", "..#.#..", "...#...", "...#...", "...#...", "...#...", "...#..."],
-  N: ["#.....#", "##....#", "#.#...#", "#.#...#", "#..#..#", "#...#.#", "#...#.#", "#....##", "#.....#"],
-};
 
 /** Gold tone of an applied hour index at this dial offset, or -1 when there is none. */
 function indexTone(px: number, py: number) {
@@ -121,6 +115,17 @@ export function renderWatchBody(): Pix {
       if (ds > 19) t += ((ds - 19) / 6) * (sl > 0 ? -0.3 * sl : -0.12 * sl);
     }
     p.set(x, y, tone(DIAL, t, x, y));
+    // Interlaced petals on the ivory chapter ring. Leave clear space for the
+    // applied emblem under twelve and the recessed small-seconds dial.
+    // End both arcs at petal tips so the engraving has no cut edges.
+    const latitude = Math.atan2(py, Math.abs(px));
+    if (d >= 42 && d <= 70 && latitude >= -67.5 * D2R && latitude <= 52.5 * D2R) {
+      const petal = Math.cos(12 * ang);
+      const offset = Math.abs(d - 56);
+      if (Math.abs(offset - 12 * Math.abs(petal)) < 0.75) p.set(x, y, EMBLEM_GOLD, 115);
+      else if (Math.abs(offset - 9 * Math.abs(petal)) < 0.6) p.set(x, y, WINE_DARK, 54);
+      else if (offset < 9 * Math.abs(petal)) p.set(x, y, petal > 0 ? WINE_DARK : EMBLEM_GOLD, 18);
+    }
   }
 
   // Applied indices and their soft shadows.
@@ -140,12 +145,6 @@ export function renderWatchBody(): Pix {
     const s = Math.sin(i * 6 * D2R), c = Math.cos(i * 6 * D2R);
     for (let r = i % 15 === 0 ? 18.5 : 20.5; r <= 22.5; r += 0.5) p.set(CX + s * r, CY + SUB_Y - c * r, TRACK);
   }
-  // AYANN, under twelve.
-  "AYANN".split("").forEach((letter, n) => {
-    (GLYPHS[letter] ?? []).forEach((row, gy) => {
-      for (let gx = 0; gx < row.length; gx++) if (row[gx] === "#") p.set(CX - 24 + n * 10 + gx, CY - 58 + gy, INK);
-    });
-  });
   return p;
 }
 
@@ -172,7 +171,6 @@ export function drawHands(p: Pix, a: HandAngles, glint: number | null) {
     { cx: CX, cy: CY + SUB_Y, angle: a.second * D2R, length: 19, tail: 6, half: (u) => (u < -2 ? 1.1 : 0.55), light: HAND_DARK, dark: HAND_DARK },
     { cx: CX, cy: CY, angle: a.hour * D2R, length: 58, tail: 6, half: (u) => (u < 0 ? 2.2 : u < 16 ? 2.2 + (u / 16) * 2.6 : 4.8 * (1 - (u - 16) / 42) + 0.5), light: HAND_LIGHT, dark: HAND_DARK },
     { cx: CX, cy: CY, angle: a.minute * D2R, length: 90, tail: 8, half: (u) => (u < 0 ? 1.8 : u < 20 ? 1.8 + (u / 20) * 1.9 : 3.7 * (1 - (u - 20) / 70) + 0.5), light: HAND_LIGHT, dark: HAND_DARK },
-    { cx: CX, cy: CY, angle: a.second * D2R, length: 97, tail: 26, half: (u) => (u < -14 ? 0.55 + 2 * Math.max(0, 1 - Math.abs(u + 20) / 6) : 0.55), light: WINE, dark: WINE_DARK },
   ];
   for (const h of hands) drawHand(p, h, true);
   for (const h of hands) drawHand(p, h, false);
