@@ -175,14 +175,12 @@
 }
 @utility pixelated { image-rendering: pixelated; shape-rendering: crispEdges; }
 
-@keyframes tick-spin { to { transform: rotate(360deg); } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes marquee { to { transform: translateX(calc(-50% - 1.25rem)); } }
-.gear { animation: tick-spin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
 .blink { animation: blink 1s steps(1) infinite; }
 .marquee { animation: marquee 18s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .gear,.blink,.marquee { animation: none; }
+  .blink,.marquee { animation: none; }
 }
 
 /* AYANN motion: transform-only, no animation library or per-frame React renders. */

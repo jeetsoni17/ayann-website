@@ -32,32 +32,6 @@ function useNow() {
   return now;
 }
 
-/* ---------- pixel helpers ---------- */
-function ring(cx: number, cy: number, r1: number, r2: number) {
-  const px: Array<[number, number]> = [];
-  for (let y = Math.floor(cy - r2); y <= cy + r2; y++)
-    for (let x = Math.floor(cx - r2); x <= cx + r2; x++) {
-      const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
-      if (d <= r2 && d > r1) px.push([x, y]);
-    }
-  return px;
-}
-function Gear({ x, y, size, className = "gear", tone = "fill-foreground" }: { x: number; y: number; size: number; className?: string; tone?: string }) {
-  const teeth = ring(8, 8, 5, 7).filter(([a, b]) => {
-    const ang = Math.atan2(b + 0.5 - 8, a + 0.5 - 8);
-    return Math.hypot(a + 0.5 - 8, b + 0.5 - 8) <= 6 || Math.floor(((ang + Math.PI) / (2 * Math.PI)) * 16) % 2 === 0;
-  });
-  const hub = ring(8, 8, 1.5, 3.5);
-  return (
-    <svg x={x} y={y} width={size} height={size} viewBox="0 0 16 16" className="pixelated overflow-visible">
-      <g className={className}>
-        {teeth.map(([a, b]) => <rect key={`t${a}-${b}`} x={a} y={b} width={1} height={1} className={tone} />)}
-        {hub.map(([a, b]) => <rect key={`h${a}-${b}`} x={a} y={b} width={1} height={1} className={tone} />)}
-      </g>
-    </svg>
-  );
-}
-
 function Digits({ value, label }: { value: number; label: string }) {
   const v = String(value).padStart(value > 99 ? 3 : 2, "0");
   return (
@@ -184,10 +158,6 @@ function Index() {
                     </p>
                   </div>
                 </HeroWatch>
-              </Parallax>
-
-              <Parallax depth={-30} className="absolute bottom-[22%] right-0 size-8 sm:size-14">
-                <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} tone="fill-foreground" /></svg>
               </Parallax>
             </div>
             <div className="mt-2 w-full">
