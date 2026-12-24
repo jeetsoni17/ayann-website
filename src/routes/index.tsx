@@ -117,8 +117,8 @@ function Index() {
           {/* left: headline and waitlist */}
           <section className="entrance relative z-10 min-w-0 flex flex-col justify-center gap-5 lg:gap-8 lg:col-span-6">
             <h1 className="@container">
-              <span lang="sa" className="block font-devanagari text-[min(11cqw,5rem)] leading-[1.35]">कालस्य गूढं रहस्यम्</span>
-              <span lang="sa-Latn" className="block font-serif text-[18px] italic leading-tight text-burgundy">Kälasya Güdham Rahasyam</span>
+              <span lang="sa" className="block font-devanagari text-[min(11cqw,70px)] lg:text-[min(13.5cqw,70px)] text-burgundy leading-[1.35]">कालस्य गूढं रहस्यम्</span>
+              <span lang="sa-Latn" className="block font-serif text-[18px] italic leading-tight text-foreground">Kälasya Güdham Rahasyam</span>
               <span className="mt-4 block font-pixel text-[min(4cqw,1.25rem)] leading-relaxed tracking-wider">The hidden mystery of time</span>
             </h1>
 
