@@ -118,7 +118,7 @@ function Index() {
           <section className="entrance relative z-10 min-w-0 flex flex-col justify-center gap-6 lg:gap-[9vh] lg:col-span-6">
             <h1 className="@container">
               <span lang="sa" className="block font-devanagari text-[min(11cqw,5rem)] leading-[1.35]">कालस्य गूढं रहस्यम्</span>
-              <span lang="sa-Latn" className="block font-serif text-[min(7.5cqw,3.5rem)] italic leading-tight text-burgundy">Kälasya Güdham Rahasyam</span>
+              <span lang="sa-Latn" className="block font-serif text-[clamp(1.125rem,5.25cqw,2.4375rem)] italic leading-tight text-burgundy">Kälasya Güdham Rahasyam</span>
               <span className="mt-4 block font-pixel text-[min(4cqw,1.25rem)] leading-relaxed tracking-wider">The hidden mystery of time</span>
             </h1>
 
