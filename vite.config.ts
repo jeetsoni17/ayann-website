@@ -9,6 +9,17 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import { writeFileSync } from "node:fs";
+import { PNG } from "pngjs";
+import { renderWatchBody } from "./src/components/watch/watch-art";
+
+// Generate the static layer from the same pixel grid for dev and production.
+// Vite fingerprints the PNG and includes it in the server-rendered page.
+const body = renderWatchBody();
+const png = new PNG({ width: body.w, height: body.h });
+png.data.set(body.data);
+writeFileSync("src/components/watch/watch-body.generated.png", PNG.sync.write(png));
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

@@ -34,3 +34,6 @@ dist-ssr
 # Local Vercel project and build output
 .vercel/
 .env*
+
+# Generated from watch-art.ts by Vite
+/src/components/watch/watch-body.generated.png

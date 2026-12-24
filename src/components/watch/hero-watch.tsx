@@ -2,7 +2,8 @@ import { memo, useEffect, useRef, type ReactNode } from "react";
 import { handAngles, launchTimestamp } from "@/lib/launch";
 import { ATELIER_H, ATELIER_W, renderAtelier } from "./atelier-art";
 import { Pix } from "./pixel";
-import { WATCH_H, WATCH_W, drawHands, renderWatchBody } from "./watch-art";
+import { WATCH_H, WATCH_W, drawHands } from "./watch-art";
+import watchBodyUrl from "./watch-body.generated.png";
 
 const GLINT_EVERY = 20000, GLINT_LASTS = 2200, MAX_HEIGHT = 900;
 
@@ -27,14 +28,13 @@ function scratchFor(w: number, h: number) {
 // The hands are redrawn from the time left until launch on every frame, outside React.
 export const HeroWatch = memo(function HeroWatch({ children }: { children?: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
-  const body = useRef<HTMLCanvasElement>(null);
   const hands = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const el = stage.current, bodyCanvas = body.current, handsCanvas = hands.current;
+    const el = stage.current, handsCanvas = hands.current;
     const paint = scratchFor(WATCH_W, WATCH_H);
-    if (!el || !bodyCanvas || !handsCanvas || !paint) return;
-    const bodyPix = renderWatchBody(), handsPix = new Pix(WATCH_W, WATCH_H);
+    if (!el || !handsCanvas || !paint) return;
+    const handsPix = new Pix(WATCH_W, WATCH_H);
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let scale = 0, dirty = true, lastKey = NaN, raf = 0;
 
@@ -45,8 +45,8 @@ export const HeroWatch = memo(function HeroWatch({ children }: { children?: Reac
       const next = Math.min(4, Math.max(1, Math.ceil(css * (window.devicePixelRatio || 1) - 0.01)));
       if (next === scale) return;
       scale = next;
-      for (const canvas of [bodyCanvas, handsCanvas]) { canvas.width = WATCH_W * scale; canvas.height = WATCH_H * scale; }
-      paint(bodyCanvas, bodyPix);
+      handsCanvas.width = WATCH_W * scale;
+      handsCanvas.height = WATCH_H * scale;
       dirty = true;
     };
     const frame = (now: number) => {
@@ -63,17 +63,38 @@ export const HeroWatch = memo(function HeroWatch({ children }: { children?: Reac
       drawHands(handsPix, handAngles(remaining), glint);
       paint(handsCanvas, handsPix);
     };
+    // A resumed tab may have lost its canvas without changing dimensions.
+    const restore = () => {
+      layout();
+      dirty = true;
+    };
+    handsCanvas.addEventListener("contextrestored", restore);
+    window.addEventListener("pageshow", restore);
+    document.addEventListener("visibilitychange", restore);
     const observer = new ResizeObserver(layout);
     observer.observe(el);
     layout();
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); observer.disconnect(); };
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      handsCanvas.removeEventListener("contextrestored", restore);
+      window.removeEventListener("pageshow", restore);
+      document.removeEventListener("visibilitychange", restore);
+    };
   }, []);
 
   return (
     <div ref={stage} className="relative flex size-full items-center justify-center">
       <div className="watch-fade relative shrink-0" role="img" aria-label="Pixel-art illustration of a gold dress watch on an oxblood leather strap, with the AYANN emblem and clockwise hands" style={{ width: `calc(${WATCH_W} * var(--px, 1px))`, height: `calc(${WATCH_H} * var(--px, 1px))` }}>
-        <canvas ref={body} className="watch-shadow absolute inset-0 size-full" />
+        <img
+          src={watchBodyUrl}
+          alt=""
+          width={WATCH_W}
+          height={WATCH_H}
+          fetchPriority="high"
+          className="watch-shadow absolute inset-0 size-full pixelated"
+        />
         <img
           src="/ayann-emblem.svg"
           alt=""
