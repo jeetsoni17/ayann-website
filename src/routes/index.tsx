@@ -10,9 +10,9 @@ import { WaitlistModal } from "@/components/waitlist-modal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AYANN — Good things take time" },
+      { title: "AYANN — The hidden mystery of time" },
       { name: "description", content: "AYANN watches, launching soon. Join the waitlist." },
-      { property: "og:title", content: "AYANN — Good things take time" },
+      { property: "og:title", content: "AYANN — The hidden mystery of time" },
       { property: "og:description", content: "AYANN watches, launching soon." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -116,12 +116,10 @@ function Index() {
         <main className="relative grid flex-1 grid-cols-1 gap-8 pt-8 lg:grid-cols-12 lg:gap-6 lg:pt-4">
           {/* left: headline and waitlist */}
           <section className="entrance relative z-10 min-w-0 flex flex-col justify-center gap-6 lg:gap-[9vh] lg:col-span-6">
-            <h1 className="leading-[0.85]">
-              <span className="block font-pixel text-[clamp(1.75rem,9vw,5rem)] font-bold tracking-tight lg:text-[clamp(3rem,min(5.2vw,9vh),6.5rem)]">GOOD THINGS</span>
-              <span className="flex items-end gap-4">
-                <span className="font-serif text-[clamp(2.75rem,13vw,7rem)] italic leading-[0.8] text-burgundy lg:text-[clamp(4rem,12vh,9rem)]">take</span>
-                <span className="font-pixel text-[clamp(1.75rem,9vw,5rem)] font-bold tracking-tight lg:text-[clamp(3rem,min(5.2vw,9vh),6.5rem)]">TIME.</span>
-              </span>
+            <h1 className="@container">
+              <span lang="sa" className="block font-devanagari text-[min(11cqw,5rem)] leading-[1.35]">कालस्य गूढं रहस्यम्</span>
+              <span lang="sa-Latn" className="block font-serif text-[min(7.5cqw,3.5rem)] italic leading-tight text-burgundy">Kälasya Güdham Rahasyam</span>
+              <span className="mt-4 block font-pixel text-[min(4cqw,1.25rem)] leading-relaxed tracking-wider">The hidden mystery of time</span>
             </h1>
 
             <div className="mt-2 lg:mt-0">

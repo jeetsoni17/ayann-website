@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AYANN — Good things take time" },
+      { title: "AYANN — The hidden mystery of time" },
       { name: "description", content: "AYANN watches, launching soon. Join the waitlist." },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "AYANN" },

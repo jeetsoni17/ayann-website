@@ -69,6 +69,7 @@
   --color-chart-5: var(--chart-5);
   --color-burgundy: var(--burgundy);
   --color-ivory-deep: var(--ivory-deep);
+  --font-devanagari: "Tiro Devanagari Hindi", serif;
   --font-pixel: "Silkscreen", monospace;
   --font-digit: "VT323", monospace;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -236,12 +237,12 @@ html { scroll-behavior: smooth; }
   .artisan-sparks { animation: artisan-sparks 1.3s steps(1) infinite; }
 }
 
-/* Only the three letters in the AYANN wordmark are bundled. */
+/* Devanagari subset for the wordmark and Sanskrit headline. */
 @font-face {
   font-family: "Tiro Devanagari Hindi";
-  src: url("/fonts/tiro/ayan.ttf") format("truetype");
+  src: url("/fonts/tiro/ayann-devanagari.ttf") format("truetype");
   font-display: swap;
-  unicode-range: U+0905, U+0928, U+092F;
+  unicode-range: U+0900-097F;
 }
 
 .brand-hindi {
