@@ -127,7 +127,7 @@ function Index() {
                 type="button"
                 className="pixel-button group relative inline-flex items-center gap-3 whitespace-nowrap bg-foreground px-4 py-4 font-pixel text-xs font-bold tracking-wider min-[370px]:text-sm sm:px-6 sm:text-base text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
               >
-                JOIN THE WAITLIST
+                JOIN THE MYSTERY
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
                   <path d="M1 8h12V6h-2V4H9V2h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H9v-2h2v-2h2v-2H1z" />
                 </svg>
