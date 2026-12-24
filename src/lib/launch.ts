@@ -8,10 +8,10 @@ export const launchConfig = {
 } as const;
 
 export const launchTimestamp = Date.parse(launchConfig.launchAt);
-const launchPart = (options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat("en-GB", { ...options, timeZone: launchConfig.timeZone }).format(new Date(launchTimestamp));
-// "23 January 2027 · 00:58 IST", always in the launch time zone, whatever the visitor's own.
-export const launchDateLabel = `${launchPart({ day: "numeric", month: "long", year: "numeric" })} · ${launchPart({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" })} IST`;
+export const launchDateLabel = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeZone: launchConfig.timeZone,
+}).format(launchTimestamp);
 
 /** Sweep clockwise toward twelve at launch, then stop there. */
 export function handAngles(remainingMs: number) {

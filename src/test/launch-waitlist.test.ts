@@ -16,7 +16,7 @@ describe("AYANN fixed launch countdown", () => {
     expect(countdownParts(launchTimestamp + 86400000)).toEqual(countdownParts(launchTimestamp));
   });
   it("shows the launch date in India Standard Time", () => {
-    expect(launchDateLabel).toBe("23 January 2027 · 00:58 IST");
+    expect(launchDateLabel).toBe("23 January 2027");
   });
 });
 describe("Clockwise watch hands", () => {
