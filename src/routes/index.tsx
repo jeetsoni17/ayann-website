@@ -115,14 +115,14 @@ function Index() {
         {/* main composition */}
         <main className="relative grid flex-1 grid-cols-1 gap-8 pt-8 lg:grid-cols-12 lg:gap-6 lg:pt-4">
           {/* left: headline and waitlist */}
-          <section className="entrance relative z-10 min-w-0 flex flex-col justify-center gap-6 lg:gap-[9vh] lg:col-span-6">
+          <section className="entrance relative z-10 min-w-0 flex flex-col justify-center gap-5 lg:gap-8 lg:col-span-6">
             <h1 className="@container">
               <span lang="sa" className="block font-devanagari text-[min(11cqw,5rem)] leading-[1.35]">कालस्य गूढं रहस्यम्</span>
-              <span lang="sa-Latn" className="block font-serif text-[clamp(1.125rem,5.25cqw,2.4375rem)] italic leading-tight text-burgundy">Kälasya Güdham Rahasyam</span>
+              <span lang="sa-Latn" className="block font-serif text-[18px] italic leading-tight text-burgundy">Kälasya Güdham Rahasyam</span>
               <span className="mt-4 block font-pixel text-[min(4cqw,1.25rem)] leading-relaxed tracking-wider">The hidden mystery of time</span>
             </h1>
 
-            <div className="mt-2 lg:mt-0">
+            <div>
               <WaitlistModal><button
                 type="button"
                 className="pixel-button group relative inline-flex items-center gap-3 whitespace-nowrap bg-foreground px-4 py-4 font-pixel text-xs font-bold tracking-wider min-[370px]:text-sm sm:px-6 sm:text-base text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
