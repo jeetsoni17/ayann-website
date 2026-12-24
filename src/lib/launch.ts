@@ -1,8 +1,8 @@
-// 30-day launch countdown ends: 23 January 2027, 00:58 India Standard Time.
+// Launch countdown ends: 13 January 2027, 00:58 India Standard Time.
 // Never derive this from Date.now(), browser storage, or deployment time.
 export const launchConfig = {
   startAt: "2026-12-23T19:28:00Z",
-  launchAt: "2027-01-22T19:28:00Z",
+  launchAt: "2027-01-12T19:28:00Z",
   confirmed: true,
   timeZone: "Asia/Kolkata",
 } as const;

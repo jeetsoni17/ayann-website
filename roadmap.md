@@ -3,7 +3,7 @@
 - [x] Refine lightweight motion, stable countdown digits and mobile layout.
 - [x] Add accessible waitlist modal with validated email and consent.
 - [x] Verify browser behavior and tests.
-- [x] Finalize fixed launch timestamp — 23 January 2027, 00:58 IST.
+- [x] Finalize fixed launch timestamp — 13 January 2027, 00:58 IST.
 - [x] Connect Google Sheets, create private spreadsheet and verify real delivery and sequential duplicate prevention with owner's approved email.
 - [x] Replace Google Sheets registration with native Netlify Forms and static form detection; preserve old spreadsheet data.
 - [x] Verify encoded submissions, failure handling, desktop/mobile modal and production output; 14 tests pass.
