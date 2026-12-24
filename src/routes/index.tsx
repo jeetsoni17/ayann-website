@@ -101,9 +101,9 @@ function Index() {
         {/* top bar */}
         <header className="relative flex flex-col items-center gap-3 text-center">
           <div className="min-w-0">
-            <p lang="hi" className="brand-hindi -mb-1 flex">अयन</p>
+            <p lang="hi" className="brand-hindi flex">अयन</p>
             <div className="flex justify-center">
-              <span className="font-pixel text-3xl font-bold tracking-tight sm:text-4xl">AYANN</span>
+              <span className="font-pixel text-base font-bold tracking-wider sm:text-xl">AYANN</span>
             </div>
           </div>
           <div className="hidden sm:flex items-center gap-2 lg:absolute lg:right-0 lg:top-1 border border-foreground px-3 py-2 font-pixel text-[10px] tracking-widest">

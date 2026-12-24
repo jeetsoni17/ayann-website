@@ -248,7 +248,7 @@ html { scroll-behavior: smooth; }
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  font: 400 1.125rem/1.1 "Tiro Devanagari Hindi", serif;
+  font: 400 clamp(2rem, 4vw, 2.5rem)/1 "Tiro Devanagari Hindi", serif;
   letter-spacing: 0.24em;
   color: var(--burgundy);
 }
