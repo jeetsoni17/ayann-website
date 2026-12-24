@@ -127,10 +127,10 @@ function Index() {
         {/* top bar */}
         <header className="relative flex flex-col items-center gap-3 text-center">
           <div className="min-w-0">
+            <p lang="hi" className="brand-hindi -mb-1 flex">अयन</p>
             <div className="flex justify-center">
               <span className="font-pixel text-3xl font-bold tracking-tight sm:text-4xl">AYANN</span>
             </div>
-            <p lang="hi" className="brand-hindi mt-1 hidden sm:flex">अयन</p>
           </div>
           <div className="hidden sm:flex items-center gap-2 lg:absolute lg:right-0 lg:top-1 border border-foreground px-3 py-2 font-pixel text-[10px] tracking-widest">
             <span className="blink inline-block size-2 bg-burgundy" />
@@ -150,23 +150,18 @@ function Index() {
               </span>
             </h1>
 
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-6 lg:mt-0">
-              <div>
-                <WaitlistModal><button
-                  type="button"
-                  className="pixel-button group relative inline-flex items-center gap-3 whitespace-nowrap bg-foreground px-4 py-4 font-pixel text-xs font-bold tracking-wider min-[370px]:text-sm sm:px-6 sm:text-base text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
-                >
-                  JOIN THE WAITLIST
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
-                    <path d="M1 8h12V6h-2V4H9V2h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H9v-2h2v-2h2v-2H1z" />
-                  </svg>
-                </button></WaitlistModal>
-                <p className="mt-3 font-serif text-base italic text-muted-foreground">
-                  Get an email when we launch.
-                </p>
-              </div>
-              <p className="hidden sm:block max-w-[16rem] font-pixel text-[9px] leading-relaxed tracking-widest text-muted-foreground">
-                AYANN · GOOD THINGS TAKE TIME
+            <div className="mt-2 lg:mt-0">
+              <WaitlistModal><button
+                type="button"
+                className="pixel-button group relative inline-flex items-center gap-3 whitespace-nowrap bg-foreground px-4 py-4 font-pixel text-xs font-bold tracking-wider min-[370px]:text-sm sm:px-6 sm:text-base text-background shadow-[6px_6px_0_0_var(--burgundy)] transition-[transform,box-shadow] duration-75 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--burgundy)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
+              >
+                JOIN THE WAITLIST
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
+                  <path d="M1 8h12V6h-2V4H9V2h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H9v-2h2v-2h2v-2H1z" />
+                </svg>
+              </button></WaitlistModal>
+              <p className="mt-3 font-serif text-base italic text-muted-foreground">
+                Get an email when we launch.
               </p>
             </div>
           </section>
@@ -191,9 +186,6 @@ function Index() {
                 </HeroWatch>
               </Parallax>
 
-              <Parallax depth={-14} className="absolute left-1 top-[26%] size-7 sm:left-8 sm:top-[20%] sm:size-10">
-                <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} className="gear-rev" tone="fill-burgundy" /></svg>
-              </Parallax>
               <Parallax depth={-30} className="absolute bottom-[22%] right-0 size-8 sm:size-14">
                 <svg viewBox="0 0 16 16" className="size-full"><Gear x={0} y={0} size={16} tone="fill-foreground" /></svg>
               </Parallax>
