@@ -14,7 +14,13 @@ const registrations = z.array(
 );
 
 async function readList() {
-  const result = await get(path, { access: "private", useCache: false });
+  // Compressed responses can have a weak ETag that cannot satisfy If-Match.
+  // Read the original bytes so conditional writes use the stored version.
+  const result = await get(path, {
+    access: "private",
+    useCache: false,
+    headers: { "accept-encoding": "identity" },
+  });
   if (!result || result.statusCode !== 200 || !result.blob.etag)
     throw new Error("Waitlist unavailable");
   const rows = registrations.parse(await new Response(result.stream).json());

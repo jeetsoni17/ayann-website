@@ -55,6 +55,11 @@ describe("Vercel private waitlist", () => {
         .map((r: { email: string }) => r.email)
         .sort(),
     ).toEqual(["a@example.com", "b@example.com"]);
+    expect(get).toHaveBeenCalledWith("waitlist.json", {
+      access: "private",
+      useCache: false,
+      headers: { "accept-encoding": "identity" },
+    });
     expect(version).toBe(3);
   });
 });
