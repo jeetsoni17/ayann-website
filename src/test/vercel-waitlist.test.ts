@@ -33,8 +33,8 @@ describe("Sheets signup", () => {
       .mockResolvedValueOnce(Response.redirect("https://script.googleusercontent.com/result"))
       .mockResolvedValueOnce(Response.json({ ok: true }));
     expect((await vercelWaitlist(post("A@example.com"))).status).toBe(200);
-    expect(JSON.parse(send.mock.calls[0][1].body).email).toBe("a@example.com");
-    expect(send.mock.calls[1][1].body).toBeUndefined();
+    expect(JSON.parse(send.mock.calls[0]![1].body).email).toBe("a@example.com");
+    expect(send.mock.calls[1]![1].body).toBeUndefined();
   });
   it("requires confirmation", async () => {
     send.mockResolvedValueOnce(Response.json({ ok: false }));
@@ -59,7 +59,7 @@ describe("Sheets signup", () => {
     const result = await vercelWaitlist(post("A@example.com"));
     expect(result.status).toBe(status);
     expect(send).toHaveBeenCalledTimes(2);
-    expect(JSON.parse(send.mock.calls[1][1].body)).toEqual({
+    expect(JSON.parse(send.mock.calls[1]![1].body)).toEqual({
       p_email: "a@example.com",
       p_registered_at: expect.any(String),
       p_token: "private-test",
