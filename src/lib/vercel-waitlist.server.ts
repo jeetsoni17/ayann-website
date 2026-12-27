@@ -1,8 +1,8 @@
 import { handleWaitlistRequest } from "../../netlify/lib/waitlist-handler";
 
 async function saveSheet(email: string, registeredAt: string) {
-  const url = process.env.AYANN_SHEET_URL;
-  const key = process.env.AYANN_SHEET_KEY;
+  const url = process.env["AYANN_SHEET_URL"];
+  const key = process.env["AYANN_SHEET_KEY"];
   if (
     !url ||
     !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) ||
@@ -53,7 +53,7 @@ async function save(email: string) {
   ]);
   const sheetsOK = sheet.status === "fulfilled" && sheet.value;
   const dbOK = database.status === "fulfilled" && database.value;
-  if (process.env.AYANN_DB_URL && sheetsOK !== dbOK)
+  if (process.env["AYANN_DB_URL"] && sheetsOK !== dbOK)
     console.warn(sheetsOK ? "AYANN: database retry needed" : "AYANN: sheet retry needed");
   return sheetsOK || dbOK;
 }
