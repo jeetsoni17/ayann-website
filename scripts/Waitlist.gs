@@ -1,3 +1,51 @@
+function installRecovery() {
+  recoverWaitlist();
+  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "recoverWaitlist")) {
+    ScriptApp.newTrigger("recoverWaitlist").timeBased().everyHours(1).create();
+  }
+  console.log("Hourly recovery active.");
+}
+
+function recoverWaitlist() {
+  const token = PropertiesService.getUserProperties().getProperty("AYANN_KEY");
+  if (!token) throw Error("Missing pairing key");
+  const sheet = waitlistSheet_();
+  const consent = "Launch email consent granted — v1";
+  const records = new Map();
+  for (const [address, status, date] of sheet.getDataRange().getValues().slice(1)) {
+    const email = String(address).trim().toLowerCase();
+    if (status !== consent || !/^[^=\s@][^\s@]*@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !date || isNaN(Date.parse(date))) continue;
+    records.set(email, {email, registered_at: new Date(date).toISOString()});
+  }
+  const rows = Array.from(records.values());
+  let pending;
+  for (let i=0; i<Math.max(1,rows.length); i+=500) {
+    const result = UrlFetchApp.fetch("https://wifmocdsotewzowsdzuf.supabase.co/rest/v1/rpc/ayann_reconcile", {
+      method:"post", headers:{apikey:"sb_publishable_4KLIBPLgm19XALmuoagHig_NuqiLSkh"}, contentType:"application/json",
+      payload:JSON.stringify({p_token:token,p_rows:rows.slice(i,i+500)}),
+      followRedirects:false, muteHttpExceptions:true
+    });
+    if (result.getResponseCode() !== 200) throw Error("Recovery failed " + result.getResponseCode());
+    pending = JSON.parse(result.getContentText());
+    if (!Array.isArray(pending)) throw Error("Invalid confirmation");
+  }
+  console.log("Compared " + rows.length + " registrations.");
+  if (!pending.length) return;
+  const lock=LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const last=sheet.getLastRow();
+    const seen=new Set(sheet.getRange(1,1,last,1).getValues().map(r=>String(r[0]).trim().toLowerCase()));
+    const additions=pending.filter(r=>!seen.has(r.email) && !r.email.startsWith("="))
+      .map(r=>[r.email,consent,new Date(r.registered_at).toISOString()]);
+    if (!additions.length) return;
+    const extra=last+additions.length-sheet.getMaxRows();
+    if (extra>0) sheet.insertRowsAfter(sheet.getMaxRows(),extra);
+    sheet.getRange(last+1,1,additions.length,3).setNumberFormat("@").setValues(additions);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+}
+
 function waitlistSheet_() {
   const book = SpreadsheetApp.openById("1JhDv77re6xb7tODONJ3W-AaMgtunzyZ8xwUgUfWTbt0");
   const sheet = book.getSheetByName("Waitlist");
