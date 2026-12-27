@@ -40,4 +40,30 @@ describe("Sheets signup", () => {
     send.mockResolvedValueOnce(Response.json({ ok: false }));
     expect((await vercelWaitlist(post("a@example.com"))).status).toBe(503);
   });
+  it.each([
+    [true, true, 200],
+    [true, false, 200],
+    [false, true, 200],
+    [false, false, 503],
+  ] as const)("handles sheets=%s and database=%s", async (sheet, db, status) => {
+    vi.stubEnv("AYANN_DB_URL", "https://example.supabase.co");
+    vi.stubEnv("AYANN_DB_PUBLIC", "public-test");
+    vi.stubEnv("AYANN_DB_TOKEN", "private-test");
+    send.mockImplementation(async (url: string, options: RequestInit) => {
+      if (url.startsWith("https://script.google.com/")) {
+        if (!sheet) throw new Error("offline");
+        return Response.json({ ok: true });
+      }
+      return Response.json(db, { status: db ? 200 : 503 });
+    });
+    const result = await vercelWaitlist(post("A@example.com"));
+    expect(result.status).toBe(status);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(send.mock.calls[1][1].body)).toEqual({
+      p_email: "a@example.com",
+      p_registered_at: expect.any(String),
+      p_token: "private-test",
+    });
+    expect(await result.text()).not.toContain("private-test");
+  });
 });
