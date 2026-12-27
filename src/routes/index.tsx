@@ -182,10 +182,9 @@ function Index() {
           <div className="marquee flex w-max gap-10 whitespace-nowrap font-pixel text-[10px] tracking-[0.3em]">
             {Array.from({ length: 2 }).map((_, k) => (
               <div key={k} className="flex gap-10" aria-hidden={k === 1}>
-                <span>TICK</span><span className="font-serif text-sm italic tracking-normal text-burgundy">tock</span>
                 <span>LOADING PATIENCE ████████░░</span><span>NO RUSH. NO SHORTCUTS.</span>
                 <span className="font-serif text-sm italic tracking-normal text-burgundy">made slowly, by hand</span>
-                <span>PRESS START TO WAIT</span><span>✦</span>
+                <span>JOIN THE MYSTERY</span><span>✦</span>
               </div>
             ))}
           </div>
