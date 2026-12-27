@@ -48,7 +48,7 @@ describe("private Sheets sync", () => {
   });
 });
 
-it("reconciles an existing Sheet, overlapping runs and a retry after a failed page", () => {
+it("authenticates writes, handles lock contention and prevents duplicates", () => {
   const values = [["Email"], [" Existing@Example.com "]];
   const sheet = {
     getLastRow: () => values.length,
@@ -60,31 +60,24 @@ it("reconciles an existing Sheet, overlapping runs and a retry after a failed pa
     }),
   };
   let locked = true;
-  let fail = true;
-  const fetchPage = vi.fn((_url: string, options: { payload: string }) => {
-    const first = JSON.parse(options.payload).after === "0";
-    const emails = first
-      ? ["existing@example.com", "new@example.com", "NEW@example.com"]
-      : ["last@example.com"];
-    return {
-      getResponseCode: () => (!first && fail ? 503 : 200),
-      getContentText: () =>
-        JSON.stringify({
-          rows: emails.map((email) => ({ email, registered_at: "2026-12-01T00:00:00Z" })),
-          next: first ? "3" : null,
-        }),
-    };
-  });
-  const sync = runInNewContext(readFileSync("scripts/Waitlist.gs", "utf8") + "\nsyncWaitlist", {
+  const code = readFileSync("scripts/Waitlist.gs", "utf8").replace(/[a-f0-9]{64}/, hash);
+  const submit = runInNewContext(code + "\ndoPost", {
+    Utilities: {
+      DigestAlgorithm: { SHA_256: "sha256" },
+      computeDigest: (algo: string, value: string) =>
+        Array.from(createHash(algo).update(value).digest()),
+    },
+    ContentService: {
+      MimeType: { JSON: "json" },
+      createTextOutput: (text: string) => ({ setMimeType: () => JSON.parse(text).ok }),
+    },
     SpreadsheetApp: {
-      getActiveSpreadsheet: () => ({
+      openById: () => ({
         getId: () => "1JhDv77re6xb7tODONJ3W-AaMgtunzyZ8xwUgUfWTbt0",
         getSheetByName: () => sheet,
       }),
       flush: vi.fn(),
     },
-    PropertiesService: { getUserProperties: () => ({ getProperty: () => key }) },
-    UrlFetchApp: { fetch: fetchPage },
     LockService: {
       getScriptLock: () => ({
         tryLock: () => {
@@ -98,17 +91,17 @@ it("reconciles an existing Sheet, overlapping runs and a retry after a failed pa
       }),
     },
   });
-  sync();
-  expect(fetchPage).not.toHaveBeenCalled();
+  const send = (email: string, secret = key) =>
+    submit({ postData: { contents: JSON.stringify({ email, key: secret, consent: true }) } });
+  expect(send("new@example.com")).toBe(false);
   locked = false;
-  expect(() => sync()).toThrow("503");
-  fail = false;
-  sync();
-  sync();
-  expect(values.map((r) => r[0])).toEqual([
+  expect(send("other@example.com", "invalid")).toBe(false);
+  expect(send("existing@example.com")).toBe(true);
+  expect(send("new@example.com")).toBe(true);
+  expect(send(" NEW@example.com ")).toBe(true);
+  expect(values.map((row) => row[0])).toEqual([
     "Email",
     " Existing@Example.com ",
     "new@example.com",
-    "last@example.com",
   ]);
 });

@@ -1,70 +1,51 @@
-/** @OnlyCurrentDoc */
-const SOURCE = "https://ayann-website.vercel.app/api/waitlist-sync";
-
-function installWaitlist() {
-  const sheet = waitlistSheet_();
-  const properties = PropertiesService.getUserProperties();
-  let key = properties.getProperty("AYANN_KEY");
-  if (!key) {
-    key = Utilities.getUuid() + Utilities.getUuid();
-    properties.setProperty("AYANN_KEY", key);
-  }
-  const fingerprint = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, key)
-    .map(b => (b & 255).toString(16).padStart(2, "0")).join("");
-  // A saved schedule survives code changes. Replace it only after creation succeeds.
-  const previous = ScriptApp.getProjectTriggers().filter(t =>
-    t.getHandlerFunction() === "syncWaitlist" && t.getEventType() === ScriptApp.EventType.CLOCK
-  );
-  ScriptApp.newTrigger("syncWaitlist").timeBased().everyMinutes(1).create();
-  previous.forEach(trigger => ScriptApp.deleteTrigger(trigger));
-  console.log("AYANN pairing code: " + fingerprint);
-  SpreadsheetApp.getUi().alert("AYANN pairing code (safe to share with Codex):\n" + fingerprint);
-}
-
 function waitlistSheet_() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
-  if (book.getId() !== "1JhDv77re6xb7tODONJ3W-AaMgtunzyZ8xwUgUfWTbt0") throw Error("Open AYANN Launch Waitlist.");
+  const book = SpreadsheetApp.openById("1JhDv77re6xb7tODONJ3W-AaMgtunzyZ8xwUgUfWTbt0");
   const sheet = book.getSheetByName("Waitlist");
-  if (!sheet || sheet.getRange("A1").getValue() !== "Email") throw Error("Check the Waitlist tab and email header.");
+  if (!sheet || sheet.getRange("A1").getValue() !== "Email") throw Error("Check Waitlist and A1.");
   return sheet;
 }
 
-function syncWaitlist() {
-  const lock = LockService.getScriptLock();
-  if (!lock.tryLock(1000)) return;
+function installWaitlist() {
+  waitlistSheet_();
+  for (const trigger of ScriptApp.getProjectTriggers()) {
+    if (trigger.getHandlerFunction() === "syncWaitlist") ScriptApp.deleteTrigger(trigger);
+  }
+  console.log("Ready for web app deployment.");
+}
+
+function reply_(ok) {
+  return ContentService.createTextOutput(JSON.stringify({ok})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
   try {
-    const sheet = waitlistSheet_();
-    const key = PropertiesService.getUserProperties().getProperty("AYANN_KEY");
-    if (!key) throw Error("Run installWaitlist first.");
-    const seen = new Set(sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues()
-      .map(row => String(row[0]).trim().toLowerCase()));
-    // Reconcile from the beginning to pick up late commits and retry missed writes.
-    let after = "0";
-    while (true) {
-      const result = UrlFetchApp.fetch(SOURCE, {
-        method: "post", contentType: "application/json", payload: JSON.stringify({after}),
-        headers: {Authorization: "Bearer " + key}, followRedirects: false, muteHttpExceptions: true
-      });
-      if (result.getResponseCode() !== 200) throw Error("Waitlist sync unavailable: " + result.getResponseCode());
-      const {rows, next} = JSON.parse(result.getContentText());
-      const additions = [];
-      for (const row of rows) {
-        const email = row.email.trim().toLowerCase();
-        if (seen.has(email)) continue;
-        seen.add(email);
-        additions.push([email, "Launch email consent granted — v1", new Date(row.registered_at).toISOString()]);
-      }
-      if (additions.length) {
-        const last = sheet.getLastRow();
-        const extra = last + additions.length - sheet.getMaxRows();
-        if (extra > 0) sheet.insertRowsAfter(sheet.getMaxRows(), extra);
-        sheet.getRange(last + 1, 1, additions.length, 3).setNumberFormat("@").setValues(additions);
+    if (!e || !e.postData || e.postData.contents.length > 2048) return reply_(false);
+    const data = JSON.parse(e.postData.contents);
+    if (typeof data.key !== "string" || data.consent !== true || typeof data.email !== "string") return reply_(false);
+    const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, data.key)
+      .map(b => (b & 255).toString(16).padStart(2, "0")).join("");
+    if (digest !== "b6e1aa5c37eb324a91c48ca1c1d80bf380a45f098328574aa4a37735625f3055") return reply_(false);
+    const email = data.email.trim().toLowerCase();
+    if (email.length > 254 || !/^[^=\s@][^\s@]*@[^\s@]+\.[^\s@]+$/.test(email)) return reply_(false);
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(8000)) return reply_(false);
+    try {
+      const sheet = waitlistSheet_();
+      const last = sheet.getLastRow();
+      const exists = sheet.getRange(1, 1, last, 1).getValues()
+        .some(row => String(row[0]).trim().toLowerCase() === email);
+      if (!exists) {
+        if (last === sheet.getMaxRows()) sheet.insertRowsAfter(last, 1);
+        sheet.getRange(last + 1, 1, 1, 3).setNumberFormat("@").setValues([
+          [email, "Launch email consent granted — v1", new Date().toISOString()]
+        ]);
         SpreadsheetApp.flush();
       }
-      if (!next) break;
-      after = next;
+      return reply_(true);
+    } finally {
+      lock.releaseLock();
     }
-  } finally {
-    lock.releaseLock();
+  } catch {
+    return reply_(false);
   }
 }

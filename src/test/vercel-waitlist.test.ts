@@ -1,12 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
 import { vercelWaitlist } from "@/lib/vercel-waitlist.server";
-
-vi.mock("@vercel/blob", () => ({
-  get: vi.fn(),
-  put: vi.fn(),
-  BlobPreconditionFailedError: class extends Error {},
-}));
 
 const site = "https://ayann.vercel.app";
 function post(email: string, route = "waitlist", origin = site) {
@@ -16,50 +9,35 @@ function post(email: string, route = "waitlist", origin = site) {
     body: JSON.stringify({ email, consent: true, website: "" }),
   });
 }
-
-describe("Vercel private waitlist", () => {
-  it("denies foreign submissions and unauthenticated exports before reading storage", async () => {
-    expect(
-      (await vercelWaitlist(post("test@example.com", "waitlist", "https://example.com"))).status,
-    ).toBe(403);
-    expect((await vercelWaitlist(post("", "waitlist-sync"))).status).toBe(403);
-    expect(get).not.toHaveBeenCalled();
+import { afterEach, beforeEach } from "vitest";
+describe("Sheets signup", () => {
+  const send = vi.fn();
+  beforeEach(() => {
+    vi.stubEnv("AYANN_SHEET_URL", "https://script.google.com/macros/s/test/exec");
+    vi.stubEnv("AYANN_SHEET_KEY", "a".repeat(64));
+    vi.stubGlobal("fetch", send.mockReset());
   });
-
-  it("preserves concurrent signups, deduplicates normalized addresses and requires a private conditional write", async () => {
-    let data = "[]";
-    let version = 1;
-    vi.mocked(get).mockImplementation(
-      async () =>
-        ({
-          statusCode: 200,
-          stream: new Response(data).body!,
-          blob: { etag: String(version) },
-        }) as NonNullable<Awaited<ReturnType<typeof get>>>,
-    );
-    vi.mocked(put).mockImplementation(async (_, body, options) => {
-      expect(options.access).toBe("private");
-      if (options.ifMatch !== String(version)) throw new BlobPreconditionFailedError();
-      data = String(body);
-      version++;
-      return {} as Awaited<ReturnType<typeof put>>;
-    });
-    const results = await Promise.all(
-      ["a@example.com", " b@example.com ", "A@example.com"].map((email) =>
-        vercelWaitlist(post(email)),
-      ),
-    );
-    expect(results.map((r) => r.status)).toEqual([200, 200, 200]);
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+  it("retires polling and rejects foreign submissions", async () => {
+    expect((await vercelWaitlist(post("", "waitlist-sync"))).status).toBe(410);
     expect(
-      JSON.parse(data)
-        .map((r: { email: string }) => r.email)
-        .sort(),
-    ).toEqual(["a@example.com", "b@example.com"]);
-    expect(get).toHaveBeenCalledWith("waitlist.json", {
-      access: "private",
-      useCache: false,
-      headers: { "accept-encoding": "identity" },
-    });
-    expect(version).toBe(3);
+      (await vercelWaitlist(post("a@example.com", "waitlist", "https://other.example"))).status,
+    ).toBe(403);
+    expect(send).not.toHaveBeenCalled();
+  });
+  it("only sends the secret to the script", async () => {
+    send
+      .mockResolvedValueOnce(Response.redirect("https://script.googleusercontent.com/result"))
+      .mockResolvedValueOnce(Response.json({ ok: true }));
+    expect((await vercelWaitlist(post("A@example.com"))).status).toBe(200);
+    expect(JSON.parse(send.mock.calls[0][1].body).email).toBe("a@example.com");
+    expect(send.mock.calls[1][1].body).toBeUndefined();
+  });
+  it("requires confirmation", async () => {
+    send.mockResolvedValueOnce(Response.json({ ok: false }));
+    expect((await vercelWaitlist(post("a@example.com"))).status).toBe(503);
   });
 });
