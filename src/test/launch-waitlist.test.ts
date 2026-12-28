@@ -19,28 +19,16 @@ describe("AYANN fixed launch countdown", () => {
     expect(launchDateLabel).toBe("14 January 2027");
   });
 });
-describe("Clockwise watch hands", () => {
-  it("reach nine a quarter turn before launch", () => {
-    expect(handAngles(15_000)).toMatchObject({ second: 270 });
-    expect(handAngles(15 * 60_000)).toMatchObject({ second: 0, minute: 270 });
-    expect(handAngles(3 * 3_600_000)).toEqual({ second: 0, minute: 0, hour: 270 });
+describe("Watch showing India Standard Time", () => {
+  it("shows 5:30 at midnight UTC", () => {
+    expect(handAngles(Date.UTC(2026, 11, 28))).toEqual({ hour: 165, minute: 180, second: 0 });
   });
-  it("travel from twelve towards one as time passes", () => {
-    for (const unit of [1000, 60_000, 3_600_000]) {
-      const before = handAngles(20 * unit), after = handAngles(19 * unit);
-      expect(after.second).toBeGreaterThanOrEqual(before.second);
-      expect(after.minute).toBeGreaterThanOrEqual(before.minute);
-      expect(after.hour).toBeGreaterThan(before.hour);
-    }
-    expect(handAngles(60_500).second).toBeCloseTo(357);
-    expect(handAngles(59_500).second).toBeCloseTo(3);
-  });
-  it("keep 60 s, 60 min and 12 h per revolution and rest at twelve after launch", () => {
-    expect(handAngles(60_000).second).toBe(0);
-    expect(handAngles(3_600_000).minute).toBe(0);
-    expect(handAngles(12 * 3_600_000).hour).toBe(0);
-    expect(handAngles(6 * 3_600_000).hour).toBe(180);
-    expect(handAngles(-5000)).toEqual({ second: 0, minute: 0, hour: 0 });
+  it("continues clockwise through launch and midnight in India", () => {
+    expect(handAngles(launchTimestamp)).toEqual({ hour: 15, minute: 180, second: 0 });
+    const midnight = Date.parse("2027-01-15T00:00:00+05:30");
+    expect(handAngles(midnight - 500).second).toBe(357);
+    expect(handAngles(midnight)).toEqual({ hour: 0, minute: 0, second: 0 });
+    expect(handAngles(midnight + 500).second).toBe(3);
   });
 });
 describe("Waitlist consent and email", () => {

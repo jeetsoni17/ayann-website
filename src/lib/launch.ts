@@ -13,10 +13,10 @@ export const launchDateLabel = new Intl.DateTimeFormat("en-GB", {
   timeZone: launchConfig.timeZone,
 }).format(launchTimestamp);
 
-/** Sweep clockwise toward twelve at launch, then stop there. */
-export function handAngles(remainingMs: number) {
-  const left = Math.max(0, remainingMs);
-  const angle = (period: number) => ((period - left % period) % period) * 360 / period;
+// India Standard Time is UTC+05:30 year-round, independent of the visitor's time zone.
+export function handAngles(epochMs: number) {
+  const istMs = epochMs + 330 * 60_000;
+  const angle = (period: number) => (istMs % period) * 360 / period;
   return {
     second: angle(60_000),
     minute: angle(3_600_000),

@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, type ReactNode } from "react";
-import { handAngles, launchTimestamp } from "@/lib/launch";
+import { handAngles } from "@/lib/launch";
 import { ATELIER_H, ATELIER_W, renderAtelier } from "./atelier-art";
 import { Pix } from "./pixel";
 import { WATCH_H, WATCH_W, drawHands } from "./watch-art";
@@ -25,7 +25,7 @@ function scratchFor(w: number, h: number) {
   };
 }
 
-// The hands are redrawn from the time left until launch on every frame, outside React.
+// The hands are redrawn from the current time in India on every frame, outside React.
 export const HeroWatch = memo(function HeroWatch({ children }: { children?: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const hands = useRef<HTMLCanvasElement>(null);
@@ -52,15 +52,15 @@ export const HeroWatch = memo(function HeroWatch({ children }: { children?: Reac
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!scale) return;
-      const left = Math.max(0, launchTimestamp - Date.now());
-      const remaining = calm ? Math.ceil(left / 1000) * 1000 : left;
+      const epochMs = Date.now();
+      const time = calm ? Math.floor(epochMs / 1000) * 1000 : epochMs;
       const phase = now % GLINT_EVERY;
       const glint = !calm && now > 4000 && phase < GLINT_LASTS ? phase / GLINT_LASTS : null;
-      const key = glint === null ? Math.floor(remaining / 40) : -now;
+      const key = glint === null ? Math.floor(time / 40) : -now;
       if (key === lastKey && !dirty) return;
       lastKey = key; dirty = false;
       handsPix.clear();
-      drawHands(handsPix, handAngles(remaining), glint);
+      drawHands(handsPix, handAngles(time), glint);
       paint(handsCanvas, handsPix);
     };
     // A resumed tab may have lost its canvas without changing dimensions.
@@ -86,7 +86,7 @@ export const HeroWatch = memo(function HeroWatch({ children }: { children?: Reac
 
   return (
     <div ref={stage} className="relative flex size-full items-center justify-center">
-      <div className="watch-fade relative shrink-0" role="img" aria-label="Pixel-art illustration of a gold dress watch on an oxblood leather strap, with the AYANN emblem and clockwise hands" style={{ width: `calc(${WATCH_W} * var(--px, 1px))`, height: `calc(${WATCH_H} * var(--px, 1px))` }}>
+      <div className="watch-fade relative shrink-0" role="img" aria-label="Pixel-art illustration of a gold dress watch on an oxblood leather strap, with the AYANN emblem showing India Standard Time" style={{ width: `calc(${WATCH_W} * var(--px, 1px))`, height: `calc(${WATCH_H} * var(--px, 1px))` }}>
         <img
           src={watchBodyUrl}
           alt=""
